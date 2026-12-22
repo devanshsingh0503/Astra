@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react';
 const NAV_LINKS = [
   { label: '3D Sample', href: '#jersey-stage' },
   { label: 'Capabilities', href: '#specialisations' },
-  { label: 'Lookbook', href: '#lookbook' },
   { label: 'Finishes', href: '#finishes' },
   { label: 'Process & QC', href: '#process' },
   { label: 'Factory Tour', href: '#factory' },

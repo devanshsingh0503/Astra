@@ -17,7 +17,7 @@ import {
 } from '@/data/manufacturer';
 
 interface PortalAndFooterProps {
-  readonly preselectedCategory: string;
+  readonly preselectedCategory?: string;
 }
 
 function downloadTextDossier(filename: string, body: string) {
@@ -33,7 +33,7 @@ function downloadTextDossier(filename: string, body: string) {
 }
 
 export function PortalAndFooterSection({
-  preselectedCategory,
+  preselectedCategory = '',
 }: PortalAndFooterProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -482,11 +482,6 @@ export function PortalAndFooterSection({
                 <li>
                   <a href="#specialisations" className="hover:text-cerulean">
                     Capabilities
-                  </a>
-                </li>
-                <li>
-                  <a href="#lookbook" className="hover:text-cerulean">
-                    Lookbook
                   </a>
                 </li>
                 <li>
