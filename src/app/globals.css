@@ -104,8 +104,53 @@
   animation: pulse-cursor 0.9s infinite;
 }
 
+@keyframes skeleton-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #E2DDD3;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(247, 245, 240, 0.72) 50%,
+    transparent 100%
+  );
+  animation: skeleton-sweep 1.15s ease-in-out infinite;
+}
+
+@keyframes handoff-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-handoff-bar {
+  transform-origin: left center;
+  animation: handoff-progress 4.4s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .skeleton-shimmer::after,
+  .animate-handoff-bar {
     animation: none;
   }
 }

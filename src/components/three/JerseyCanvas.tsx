@@ -501,11 +501,14 @@ export function JerseyCanvas({
     <div className="relative h-full w-full">
       <div ref={containerRef} className="h-full w-full" aria-label="Interactive 3D Jersey Model" />
       {!loaded && (
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bone/75 backdrop-blur-xs">
-          <div className="h-9 w-9 animate-spin rounded-full border-2 border-ink/15 border-t-cerulean" />
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink/75">
-            Loading 3D Sample · {loadPct}%
-          </p>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-4 bg-bone/85 p-8 backdrop-blur-xs">
+          <div className="skeleton-shimmer h-56 w-44 rounded-sm border hairline-light" />
+          <div className="flex items-center gap-3">
+            <div className="skeleton-shimmer h-2.5 w-24 rounded-xs" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cerulean">
+              {loadPct}%
+            </span>
+          </div>
         </div>
       )}
     </div>

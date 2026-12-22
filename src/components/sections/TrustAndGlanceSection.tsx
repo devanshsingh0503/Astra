@@ -1,6 +1,7 @@
 'use client';
 
 import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import {
   ANIMATED_COUNTERS,
   CLIENT_LOGOS,
@@ -60,7 +61,8 @@ export function TrustAndGlanceSection() {
       </div>
 
       {/* Open 4-Column Key Metrics (replaces redundant 10-card box grid + 5-card bar) */}
-      <div className="mx-auto mt-16 max-w-[1360px] px-6 lg:px-12">
+      <ScrollReveal>
+        <div className="mx-auto mt-16 max-w-[1360px] px-6 lg:px-12">
         <div className="grid grid-cols-2 gap-10 border-b hairline-light pb-14 lg:grid-cols-4">
           {ANIMATED_COUNTERS.slice(0, 4).map((counter) => (
             <div key={counter.id}>
@@ -93,7 +95,8 @@ export function TrustAndGlanceSection() {
             </span>
           ))}
         </div>
-      </div>
+        </div>
+      </ScrollReveal>
     </section>
   );
 }
