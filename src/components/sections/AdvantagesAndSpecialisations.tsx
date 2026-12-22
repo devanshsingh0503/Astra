@@ -26,7 +26,7 @@ export function AdvantagesAndSpecialisations() {
         <div className="mx-auto max-w-[1360px] px-6 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="grid grid-cols-12 gap-5 lg:col-span-6">
-              <div className="col-span-7 overflow-hidden">
+              <div className="col-span-7 overflow-hidden rounded-2xl">
                 <img
                   src="/images/hero-craft.avif"
                   alt="Pattern drafting and fabric cutting studio"
@@ -35,7 +35,7 @@ export function AdvantagesAndSpecialisations() {
                 />
               </div>
               <div className="col-span-5 flex flex-col gap-5">
-                <div className="overflow-hidden">
+                <div className="overflow-hidden rounded-2xl">
                   <img
                     src="/images/ng-ethical-women.jpg"
                     alt="Women-empowered ethical garment stitching floor in India"
@@ -43,7 +43,7 @@ export function AdvantagesAndSpecialisations() {
                     decoding="async"
                   />
                 </div>
-                <div className="flex flex-1 flex-col justify-center border-l-3 border-coral bg-paper p-5">
+                <div className="flex flex-1 flex-col justify-center rounded-2xl border-l-4 border-coral bg-paper p-5">
                   <div className="font-display text-2xl font-medium text-ink">
                     Direct Factory
                   </div>
@@ -86,14 +86,14 @@ export function AdvantagesAndSpecialisations() {
               <div className="mt-9 flex flex-wrap gap-4">
                 <a
                   href="#start"
-                  className="inline-flex items-center gap-2 bg-cerulean px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-cerulean-deep"
+                  className="inline-flex items-center gap-2 rounded-full bg-cerulean px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-cerulean-deep"
                 >
                   Start a Collection
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
                 <a
                   href="#specialisations"
-                  className="inline-flex items-center gap-2 border border-ink/20 bg-paper px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-cerulean hover:text-cerulean"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-paper px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-cerulean hover:text-cerulean"
                 >
                   Explore Capabilities
                 </a>
@@ -159,7 +159,7 @@ export function AdvantagesAndSpecialisations() {
                     aria-selected={active}
                     type="button"
                     onClick={() => setActiveGroup(group)}
-                    className={`border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                    className={`rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
                       active
                         ? 'border-cerulean bg-cerulean text-white'
                         : 'border-ink/20 bg-paper text-ash hover:border-cerulean hover:text-ink'
@@ -176,7 +176,7 @@ export function AdvantagesAndSpecialisations() {
             {filteredSpecs.map((item) => (
               <article
                 key={item.id}
-                className="group overflow-hidden border hairline-light bg-paper transition-colors hover:border-cerulean"
+                className="group overflow-hidden rounded-2xl border hairline-light bg-paper transition-colors hover:border-cerulean"
               >
                 <div className="relative h-60 overflow-hidden bg-stone">
                   <img
@@ -185,7 +185,7 @@ export function AdvantagesAndSpecialisations() {
                     className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     decoding="async"
                   />
-                  <span className="absolute left-4 top-4 bg-paper/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cerulean">
+                  <span className="absolute left-4 top-4 rounded-full bg-paper/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-cerulean">
                     {item.badge}
                   </span>
                 </div>

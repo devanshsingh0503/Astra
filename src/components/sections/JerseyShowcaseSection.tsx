@@ -103,7 +103,7 @@ export function JerseyShowcaseSection() {
             id="jersey-stage"
             className="lg:col-span-7 lg:sticky lg:top-22 lg:h-[calc(100dvh-6.5rem)] lg:self-start"
           >
-            <div className="relative flex h-[54vh] min-h-[400px] flex-col overflow-hidden border hairline-light bg-[radial-gradient(circle_at_50%_42%,#FAF9F6_0%,#EAE6DE_62%,#DDD7CB_100%)] p-4 sm:h-[60vh] lg:h-full lg:p-6">
+            <div className="relative flex h-[54vh] min-h-[400px] flex-col overflow-hidden rounded-3xl border hairline-light bg-[radial-gradient(circle_at_50%_42%,#FAF9F6_0%,#EAE6DE_62%,#DDD7CB_100%)] p-4 sm:h-[60vh] lg:h-full lg:p-6">
               {/* Top Stage Controls */}
               <div className="relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-2.5">
                 <div className="flex items-center gap-3">
@@ -115,13 +115,13 @@ export function JerseyShowcaseSection() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1 border hairline-light bg-paper/90 p-1">
+                <div className="flex items-center gap-1 rounded-full border hairline-light bg-paper/90 p-1">
                   {RENDER_MODES.map((m) => (
                     <button
                       key={m.id}
                       type="button"
                       onClick={() => setRenderMode(m.id)}
-                      className={`px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                      className={`rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
                         renderMode === m.id
                           ? 'bg-cerulean text-white'
                           : 'text-ash hover:text-ink'
@@ -134,7 +134,7 @@ export function JerseyShowcaseSection() {
                     type="button"
                     title="Reset camera rotation"
                     onClick={() => setResetSignal((s) => s + 1)}
-                    className="ml-1 border-l hairline-light pl-2 pr-1.5 text-ash transition-colors hover:text-cerulean"
+                    className="ml-1 rounded-full border-l hairline-light pl-2 pr-2 text-ash transition-colors hover:text-cerulean"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                   </button>
@@ -157,7 +157,7 @@ export function JerseyShowcaseSection() {
               </div>
 
               {/* Bottom Swatch Bar */}
-              <div className="relative z-10 flex shrink-0 flex-col gap-2.5 border-t hairline-light bg-paper/85 px-3 pt-2.5 pb-1 backdrop-blur-xs sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative z-10 flex shrink-0 flex-col gap-2.5 rounded-2xl border hairline-light bg-paper/85 px-4 py-2.5 backdrop-blur-xs sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ash">
                     Colour:
@@ -192,10 +192,10 @@ export function JerseyShowcaseSection() {
                   </span>
                   <div className="flex items-center gap-2 text-[10px] font-semibold text-cerulean">
                     <span>{currentChapter.index}</span>
-                    <div className="h-1.5 w-14 overflow-hidden bg-ink/12">
+                    <div className="h-1.5 w-14 overflow-hidden rounded-full bg-ink/12">
                       <div
                         ref={progressBarRef}
-                        className="h-full bg-coral transition-[width] duration-75"
+                        className="h-full rounded-full bg-coral transition-[width] duration-75"
                         style={{ width: '8%' }}
                       />
                     </div>
@@ -236,14 +236,14 @@ export function JerseyShowcaseSection() {
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <a
                     href="#start"
-                    className="inline-flex items-center gap-2 bg-cerulean px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-cerulean-deep"
+                    className="inline-flex items-center gap-2 rounded-full bg-cerulean px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-cerulean-deep"
                   >
                     Start Your Collection
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                   <a
                     href="#start"
-                    className="inline-flex items-center gap-2 border border-ink/20 bg-paper px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-coral hover:bg-coral/20"
+                    className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-paper px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-coral hover:bg-coral/20"
                   >
                     <Upload className="h-3.5 w-3.5" />
                     Upload Tech Pack
@@ -323,12 +323,12 @@ export function JerseyShowcaseSection() {
                   </div>
 
                   {isLast && (
-                    <div className="mt-8 border hairline-light bg-paper p-6">
+                    <div className="mt-8 rounded-2xl border hairline-light bg-paper p-6">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cerulean">
                           Colourway &amp; Fabric Finish
                         </span>
-                        <span className="bg-coral/25 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
+                        <span className="rounded-full bg-coral/25 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
                           165 – 240 GSM
                         </span>
                       </div>
@@ -341,7 +341,7 @@ export function JerseyShowcaseSection() {
                               key={`lab-${c.id}`}
                               type="button"
                               onClick={() => setSelectedColorway(c)}
-                              className={`inline-flex items-center gap-2 border px-2.5 py-1.5 text-[11px] transition-colors ${
+                              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] transition-colors ${
                                 active
                                   ? 'border-cerulean bg-cerulean/10 font-semibold text-ink'
                                   : 'hairline-light bg-white text-ash hover:border-cerulean/50 hover:text-ink'
@@ -365,7 +365,7 @@ export function JerseyShowcaseSection() {
                               key={preset.id}
                               type="button"
                               onClick={() => setSelectedFinish(preset)}
-                              className={`border p-3 text-left transition-colors ${
+                              className={`rounded-xl border p-3.5 text-left transition-colors ${
                                 active
                                   ? 'border-cerulean bg-bone'
                                   : 'hairline-light bg-white hover:border-cerulean/50'

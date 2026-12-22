@@ -40,7 +40,7 @@ export function TrustAndGlanceSection() {
               className="flex shrink-0 items-center gap-4"
             >
               {item.logo ? (
-                <div className="flex h-12 w-28 items-center justify-center bg-white px-3 py-1.5">
+                <div className="flex h-12 w-28 items-center justify-center rounded-xl bg-white px-3 py-1.5">
                   <img
                     src={item.logo}
                     alt={item.name}

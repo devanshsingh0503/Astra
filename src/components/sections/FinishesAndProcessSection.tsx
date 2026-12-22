@@ -119,7 +119,7 @@ export function FinishesAndProcessSection() {
                     key={fin.id}
                     type="button"
                     onClick={() => triggerHandoff(idx)}
-                    className={`relative flex items-center justify-between overflow-hidden border p-4 text-left transition-colors ${
+                    className={`relative flex items-center justify-between overflow-hidden rounded-xl border p-4 text-left transition-colors ${
                       selected
                         ? 'border-cerulean bg-paper'
                         : 'hairline-light bg-bone/85 hover:border-cerulean/50 hover:bg-paper'
@@ -127,7 +127,7 @@ export function FinishesAndProcessSection() {
                   >
                     <div className="flex items-center gap-3.5">
                       <div
-                        className={`flex h-9 w-9 items-center justify-center border transition-colors ${
+                        className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
                           selected
                             ? 'border-cerulean bg-cerulean text-white'
                             : 'hairline-light bg-paper text-cerulean'
@@ -158,45 +158,45 @@ export function FinishesAndProcessSection() {
             </div>
 
             {/* Right detail panel with proportional Skeleton Shimmer handoff */}
-            <div className="flex min-h-[380px] flex-col justify-between border hairline-light bg-paper p-8 lg:col-span-7 lg:p-12">
+            <div className="flex min-h-[380px] flex-col justify-between rounded-2xl border hairline-light bg-paper p-8 lg:col-span-7 lg:p-12">
               {isHandoff ? (
                 <div aria-busy="true" className="flex h-full flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between">
-                      <div className="skeleton-shimmer h-6 w-28" />
-                      <div className="skeleton-shimmer h-4 w-40" />
+                      <div className="skeleton-shimmer h-6 w-28 rounded-full" />
+                      <div className="skeleton-shimmer h-4 w-40 rounded-md" />
                     </div>
-                    <div className="skeleton-shimmer mt-7 h-10 w-3/4" />
-                    <div className="skeleton-shimmer mt-5 h-4 w-full" />
-                    <div className="skeleton-shimmer mt-2.5 h-4 w-5/6" />
+                    <div className="skeleton-shimmer mt-7 h-10 w-3/4 rounded-lg" />
+                    <div className="skeleton-shimmer mt-5 h-4 w-full rounded-md" />
+                    <div className="skeleton-shimmer mt-2.5 h-4 w-5/6 rounded-md" />
                     <div className="mt-8 grid grid-cols-1 gap-6 border-y hairline-light py-6 sm:grid-cols-3">
                       <div className="space-y-2">
-                        <div className="skeleton-shimmer h-3 w-20" />
-                        <div className="skeleton-shimmer h-4 w-full" />
+                        <div className="skeleton-shimmer h-3 w-20 rounded-md" />
+                        <div className="skeleton-shimmer h-4 w-full rounded-md" />
                       </div>
                       <div className="space-y-2">
-                        <div className="skeleton-shimmer h-3 w-20" />
-                        <div className="skeleton-shimmer h-4 w-24" />
+                        <div className="skeleton-shimmer h-3 w-20 rounded-md" />
+                        <div className="skeleton-shimmer h-4 w-24 rounded-md" />
                       </div>
                       <div className="space-y-2">
-                        <div className="skeleton-shimmer h-3 w-24" />
-                        <div className="skeleton-shimmer h-4 w-28" />
+                        <div className="skeleton-shimmer h-3 w-24 rounded-md" />
+                        <div className="skeleton-shimmer h-4 w-28 rounded-md" />
                       </div>
                     </div>
                   </div>
                   <div className="mt-6 flex items-center justify-between">
                     <div className="flex gap-2">
-                      <div className="skeleton-shimmer h-7 w-28" />
-                      <div className="skeleton-shimmer h-7 w-28" />
+                      <div className="skeleton-shimmer h-7 w-28 rounded-full" />
+                      <div className="skeleton-shimmer h-7 w-28 rounded-full" />
                     </div>
-                    <div className="skeleton-shimmer h-4 w-24" />
+                    <div className="skeleton-shimmer h-4 w-24 rounded-md" />
                   </div>
                 </div>
               ) : (
                 <div className="flex h-full flex-col justify-between transition-opacity duration-300">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-2 border border-coral/50 bg-coral/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-coral/50 bg-coral/20 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
                         <ActiveIcon className="h-3.5 w-3.5 text-cerulean" />
                         {activeFinish.category}
                       </span>
@@ -246,7 +246,7 @@ export function FinishesAndProcessSection() {
                       {activeFinish.applications.map((app) => (
                         <span
                           key={app}
-                          className="border hairline-light bg-bone px-3 py-1 text-[11px] text-ink"
+                          className="rounded-full border hairline-light bg-bone px-3.5 py-1 text-[11px] text-ink"
                         >
                           {app}
                         </span>
@@ -286,14 +286,14 @@ export function FinishesAndProcessSection() {
               {FAST_TRACK_PHASES.map((phase) => (
                 <div
                   key={phase.phase}
-                  className="flex flex-col justify-between border hairline-light bg-bone p-8 transition-colors hover:border-cerulean"
+                  className="flex flex-col justify-between rounded-2xl border hairline-light bg-bone p-8 transition-colors hover:border-cerulean"
                 >
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold uppercase tracking-[0.14em] text-cerulean">
                         {phase.phase}
                       </span>
-                      <span className="bg-coral/25 px-3 py-1 text-[11px] font-semibold text-ink">
+                      <span className="rounded-full bg-coral/25 px-3 py-1 text-[11px] font-semibold text-ink">
                         {phase.tat}
                       </span>
                     </div>

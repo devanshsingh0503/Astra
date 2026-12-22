@@ -84,7 +84,7 @@ export function FactoryAndGlobalSection() {
               </div>
               <a
                 href="#start"
-                className="inline-flex items-center gap-2 self-start border border-cerulean/35 bg-paper px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-cerulean transition-colors hover:bg-cerulean hover:text-white lg:self-auto"
+                className="inline-flex items-center gap-2 self-start rounded-full border border-cerulean/35 bg-paper px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-cerulean transition-colors hover:bg-cerulean hover:text-white lg:self-auto"
               >
                 Schedule Factory Visit <ArrowRight className="h-3.5 w-3.5" />
               </a>
@@ -100,7 +100,7 @@ export function FactoryAndGlobalSection() {
                     key={dept.id}
                     type="button"
                     onClick={() => triggerDeptHandoff(i)}
-                    className={`relative flex items-center justify-between overflow-hidden border px-5 py-4 text-left transition-colors ${
+                    className={`relative flex items-center justify-between overflow-hidden rounded-xl border px-5 py-4 text-left transition-colors ${
                       active
                         ? 'border-cerulean bg-paper text-ink'
                         : 'hairline-light bg-sand/65 text-ash hover:border-cerulean/50 hover:bg-paper hover:text-ink'
@@ -132,12 +132,12 @@ export function FactoryAndGlobalSection() {
               })}
             </div>
 
-            <div className="overflow-hidden border hairline-light bg-paper lg:col-span-7">
+            <div className="overflow-hidden rounded-2xl border hairline-light bg-paper lg:col-span-7">
               {isHandoff ? (
                 <div aria-busy="true">
                   <div className="skeleton-shimmer h-80 w-full sm:h-[26rem]" />
                   <div className="p-6">
-                    <div className="skeleton-shimmer h-4 w-3/4" />
+                    <div className="skeleton-shimmer h-4 w-3/4 rounded-md" />
                   </div>
                 </div>
               ) : (
@@ -148,7 +148,7 @@ export function FactoryAndGlobalSection() {
                       alt={activeDept.name}
                       className="h-full w-full object-cover object-top"
                     />
-                    <div className="absolute left-4 top-4 flex items-center gap-2 border hairline-light bg-paper/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
+                    <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border hairline-light bg-paper/95 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
                       <Building2 className="h-3.5 w-3.5 text-cerulean" />
                       {activeDept.hub}
                     </div>
@@ -161,7 +161,7 @@ export function FactoryAndGlobalSection() {
                           {activeDept.name}
                         </h3>
                       </div>
-                      <span className="bg-coral/25 px-3 py-1.5 text-xs font-semibold text-ink">
+                      <span className="rounded-full bg-coral/25 px-3.5 py-1.5 text-xs font-semibold text-ink">
                         {activeDept.kpi}
                       </span>
                     </div>
@@ -215,7 +215,7 @@ export function FactoryAndGlobalSection() {
                   </div>
                 </div>
 
-                <div className="border hairline-light bg-paper lg:col-span-7">
+                <div className="overflow-hidden rounded-2xl border hairline-light bg-paper lg:col-span-7">
                   <div className="border-b hairline-light bg-cerulean px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
                     Primary Export Corridors &amp; Transit Times
                   </div>
@@ -263,7 +263,7 @@ export function FactoryAndGlobalSection() {
               {TESTIMONIALS.map((item) => (
                 <blockquote
                   key={item.id}
-                  className="flex flex-col justify-between border hairline-light bg-bone p-8 transition-colors hover:border-cerulean"
+                  className="flex flex-col justify-between rounded-2xl border hairline-light bg-bone p-8 transition-colors hover:border-cerulean"
                 >
                   <div>
                     <div className="flex items-center justify-between">
@@ -284,7 +284,7 @@ export function FactoryAndGlobalSection() {
                     <div className="text-xs text-ash">
                       {item.role}, {item.brand}
                     </div>
-                    <div className="mt-2.5 inline-block border border-cerulean/25 bg-paper px-2.5 py-1 text-[10px] font-semibold text-cerulean">
+                    <div className="mt-2.5 inline-block rounded-full border border-cerulean/25 bg-paper px-3 py-1 text-[10px] font-semibold text-cerulean">
                       {item.metric}
                     </div>
                   </footer>

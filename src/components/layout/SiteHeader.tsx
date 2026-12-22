@@ -32,7 +32,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-5 lg:px-10">
         <a href="#top" className="group flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center border border-cerulean bg-paper transition-colors group-hover:bg-cerulean">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cerulean bg-paper transition-colors group-hover:bg-cerulean">
             <span className="font-display text-2xl italic leading-none text-cerulean transition-colors group-hover:text-white">
               A
             </span>
@@ -62,7 +62,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <a
             href="#start"
-            className="hidden items-center gap-2 bg-cerulean px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-coral hover:text-ink sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-cerulean px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-coral hover:text-ink sm:inline-flex"
           >
             Start Collection
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -71,7 +71,7 @@ export function SiteHeader() {
             type="button"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setMenuOpen((o) => !o)}
-            className="flex h-10 w-10 items-center justify-center border border-ink/20 text-ink lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-ink/20 text-ink lg:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -94,7 +94,7 @@ export function SiteHeader() {
             <a
               href="#start"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 bg-cerulean px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-cerulean px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white"
             >
               Upload Tech Pack <ArrowUpRight className="h-4 w-4" />
             </a>

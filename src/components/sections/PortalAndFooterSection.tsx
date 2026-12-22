@@ -88,7 +88,7 @@ export function PortalAndFooterSection({
       <section id="start" className="border-b hairline-light bg-bone py-28 text-ink lg:py-36">
         <div className="mx-auto max-w-[1360px] px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="flex flex-col justify-between border border-cerulean/25 bg-sand p-8 text-ink lg:col-span-5 lg:p-10">
+            <div className="flex flex-col justify-between rounded-2xl border border-cerulean/25 bg-sand p-8 text-ink lg:col-span-5 lg:p-10">
               <div>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cerulean">
                   Start Your Collection
@@ -114,7 +114,7 @@ export function PortalAndFooterSection({
                     setDragActive(false);
                     handleFilePick(e.dataTransfer.files);
                   }}
-                  className={`mt-8 flex cursor-pointer flex-col items-center justify-center border border-dashed p-8 text-center transition-colors ${
+                  className={`mt-8 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed p-8 text-center transition-colors ${
                     dragActive
                       ? 'border-cerulean bg-paper'
                       : 'border-cerulean/40 bg-paper/90 hover:border-cerulean'
@@ -150,7 +150,7 @@ export function PortalAndFooterSection({
                   )}
                 </label>
 
-                <div className="mt-6 border hairline-light bg-paper p-5">
+                <div className="mt-6 rounded-xl border hairline-light bg-paper p-5">
                   <div className="space-y-2.5 text-xs">
                     <div className="flex justify-between gap-3">
                       <span className="text-ash">Selected Category</span>
@@ -183,7 +183,7 @@ export function PortalAndFooterSection({
               </div>
             </div>
 
-            <div className="border hairline-light bg-paper p-8 lg:col-span-7 lg:p-10">
+            <div className="rounded-2xl border hairline-light bg-paper p-8 lg:col-span-7 lg:p-10">
               {submittedRef ? (
                 <div className="flex h-full flex-col items-start justify-center py-8">
                   <CheckCircle2 className="h-11 w-11 text-cerulean" />
@@ -216,7 +216,7 @@ export function PortalAndFooterSection({
                         ].join('\n');
                         downloadTextDossier(`astra-brief-${submittedRef}.txt`, summary);
                       }}
-                      className="inline-flex items-center gap-2 bg-cerulean px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white hover:bg-cerulean-deep"
+                      className="inline-flex items-center gap-2 rounded-full bg-cerulean px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white hover:bg-cerulean-deep"
                     >
                       <Download className="h-4 w-4" />
                       Download Inquiry Receipt
@@ -224,7 +224,7 @@ export function PortalAndFooterSection({
                     <button
                       type="button"
                       onClick={() => setSubmittedRef(null)}
-                      className="border border-ink/25 bg-bone px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink hover:border-cerulean"
+                      className="rounded-full border border-ink/25 bg-bone px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink hover:border-cerulean"
                     >
                       Submit Another Style
                     </button>
@@ -247,7 +247,7 @@ export function PortalAndFooterSection({
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="e.g. Elena Vance"
-                          className="mt-1.5 w-full border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
                         />
                       </label>
                       <label className="block">
@@ -259,7 +259,7 @@ export function PortalAndFooterSection({
                           value={company}
                           onChange={(e) => setCompany(e.target.value)}
                           placeholder="Your clothing label or retail group"
-                          className="mt-1.5 w-full border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
                         />
                       </label>
                       <label className="block">
@@ -272,7 +272,7 @@ export function PortalAndFooterSection({
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="sourcing@yourbrand.com"
-                          className="mt-1.5 w-full border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
                         />
                       </label>
                       <label className="block">
@@ -284,7 +284,7 @@ export function PortalAndFooterSection({
                           value={country}
                           onChange={(e) => setCountry(e.target.value)}
                           placeholder="USA / UK / Germany / UAE"
-                          className="mt-1.5 w-full border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
                         />
                       </label>
                     </div>
@@ -302,7 +302,7 @@ export function PortalAndFooterSection({
                         <select
                           value={category}
                           onChange={(e) => setCategory(e.target.value)}
-                          className="mt-1.5 w-full border hairline-light bg-bone px-3 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
                         >
                           {PRODUCT_CATEGORIES.map((c) => (
                             <option key={c.slug} value={c.name}>
@@ -318,7 +318,7 @@ export function PortalAndFooterSection({
                         <select
                           value={quantity}
                           onChange={(e) => setQuantity(e.target.value)}
-                          className="mt-1.5 w-full border hairline-light bg-bone px-3 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
                         >
                           <option>300 – 499 pcs (Capsule)</option>
                           <option>500 – 2,000 pcs</option>
@@ -333,7 +333,7 @@ export function PortalAndFooterSection({
                         <select
                           value={incoterm}
                           onChange={(e) => setIncoterm(e.target.value)}
-                          className="mt-1.5 w-full border hairline-light bg-bone px-3 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
                         >
                           <option>FOB Nhava Sheva (Sea)</option>
                           <option>FCA New Delhi (Air Express)</option>
@@ -352,7 +352,7 @@ export function PortalAndFooterSection({
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Specify fabric composition, GSM, GOTS organic / micro-pique, sublimation crests, enzyme wash, or custom woven labels..."
-                        className="mt-1.5 w-full border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                        className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
                       />
                     </label>
                   </div>
@@ -363,14 +363,14 @@ export function PortalAndFooterSection({
                         type="checkbox"
                         checked={ndaRequired}
                         onChange={(e) => setNdaRequired(e.target.checked)}
-                        className="h-4 w-4 accent-[#226192]"
+                        className="h-4 w-4 rounded accent-[#226192]"
                       />
                       <span>Execute mutual IP &amp; pattern NDA on first reply</span>
                     </label>
 
                     <button
                       type="submit"
-                      className="bg-cerulean px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-coral hover:text-ink"
+                      className="rounded-full bg-cerulean px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-coral hover:text-ink"
                     >
                       Submit Collection Brief
                     </button>
@@ -394,7 +394,7 @@ export function PortalAndFooterSection({
                 href={`https://wa.me/${SITE_META.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2.5 border border-[#1E8E49]/40 bg-paper px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#176E38] transition-colors hover:bg-[#176E38] hover:text-white"
+                className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-[#1E8E49]/40 bg-paper px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#176E38] transition-colors hover:bg-[#176E38] hover:text-white"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp · {SITE_META.phone}
@@ -438,7 +438,7 @@ export function PortalAndFooterSection({
           <div className="grid grid-cols-1 gap-10 border-b hairline-light pb-14 md:grid-cols-12">
             <div className="md:col-span-5">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center border border-cerulean bg-paper">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cerulean bg-paper">
                   <span className="font-display text-2xl italic text-cerulean">A</span>
                 </div>
                 <div>
@@ -460,7 +460,7 @@ export function PortalAndFooterSection({
                   (cert) => (
                     <span
                       key={cert}
-                      className="border border-cerulean/25 bg-paper px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-cerulean"
+                      className="rounded-full border border-cerulean/25 bg-paper px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-cerulean"
                     >
                       {cert}
                     </span>
@@ -502,13 +502,13 @@ export function PortalAndFooterSection({
                 Manufacturing Facilities &amp; Contact
               </div>
               <div className="mt-4 grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
-                <div className="border hairline-light bg-paper p-4">
+                <div className="rounded-xl border hairline-light bg-paper p-4">
                   <div className="font-semibold text-ink">
                     Woven Atelier · Noida NCR
                   </div>
                   <p className="mt-1 text-ash">{SITE_META.noidaAddress}</p>
                 </div>
-                <div className="border hairline-light bg-paper p-4">
+                <div className="rounded-xl border hairline-light bg-paper p-4">
                   <div className="font-semibold text-ink">
                     Knit &amp; Sportswear Mill · Ludhiana
                   </div>
