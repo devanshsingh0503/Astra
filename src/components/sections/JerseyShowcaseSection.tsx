@@ -96,26 +96,26 @@ export function JerseyShowcaseSection() {
       ref={sectionRef}
       className="relative border-b hairline-light bg-bone text-ink"
     >
-      <div className="mx-auto max-w-[1440px] px-5 pt-20 lg:px-10">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="mx-auto max-w-[1360px] px-6 pt-22 lg:px-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           {/* LEFT / STICKY STUDIO CYCLORAMA */}
           <div
             id="jersey-stage"
-            className="lg:col-span-7 lg:sticky lg:top-20 lg:h-[calc(100dvh-5.75rem)] lg:self-start"
+            className="lg:col-span-7 lg:sticky lg:top-22 lg:h-[calc(100dvh-6.5rem)] lg:self-start"
           >
-            <div className="relative flex h-[56vh] min-h-[420px] flex-col overflow-hidden border hairline-light bg-[radial-gradient(circle_at_50%_42%,#FAF9F6_0%,#EAE6DE_62%,#DDD7CB_100%)] p-3.5 sm:h-[62vh] lg:h-full lg:p-5">
+            <div className="relative flex h-[54vh] min-h-[400px] flex-col overflow-hidden border hairline-light bg-[radial-gradient(circle_at_50%_42%,#FAF9F6_0%,#EAE6DE_62%,#DDD7CB_100%)] p-4 sm:h-[60vh] lg:h-full lg:p-6">
               {/* Top Stage Controls */}
               <div className="relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-2.5">
                 <div className="flex items-center gap-3">
-                  <span className="border border-cerulean/30 bg-paper px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-cerulean">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cerulean">
                     3D Garment Sample
                   </span>
-                  <span className="hidden text-[11px] font-medium text-ash sm:inline">
+                  <span className="hidden text-[11px] text-ash sm:inline">
                     {selectedColorway.pantone} · {selectedFinish.gsm}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1 border hairline-light bg-paper p-1">
+                <div className="flex items-center gap-1 border hairline-light bg-paper/90 p-1">
                   {RENDER_MODES.map((m) => (
                     <button
                       key={m.id}
@@ -157,7 +157,7 @@ export function JerseyShowcaseSection() {
               </div>
 
               {/* Bottom Swatch Bar */}
-              <div className="relative z-10 flex shrink-0 flex-col gap-2.5 border-t hairline-light bg-paper/90 px-3 pt-2.5 pb-1 backdrop-blur-xs sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative z-10 flex shrink-0 flex-col gap-2.5 border-t hairline-light bg-paper/85 px-3 pt-2.5 pb-1 backdrop-blur-xs sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ash">
                     Colour:
@@ -205,37 +205,35 @@ export function JerseyShowcaseSection() {
             </div>
           </div>
 
-          {/* RIGHT / HERO + 4 SCROLL CHAPTERS */}
-          <div className="flex flex-col pb-40 lg:col-span-5">
-            <div className="flex min-h-[calc(100dvh-5.75rem)] flex-col justify-between pb-6 pt-1 lg:pt-3">
+          {/* RIGHT / AIRY HERO + 4 SCROLL CHAPTERS */}
+          <div className="flex flex-col pb-32 lg:col-span-5">
+            <div className="flex min-h-[calc(100dvh-6.5rem)] flex-col justify-between pb-8 pt-2 lg:pt-4">
               <div>
-                <div className="inline-flex items-center gap-2 border border-cerulean/25 bg-paper px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-cerulean">
-                  <span>{SITE_META.established}</span>
-                  <span className="text-coral">·</span>
-                  <span>{SITE_META.hubs}</span>
-                </div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cerulean">
+                  {SITE_META.established} · {SITE_META.hubs}
+                </p>
 
-                <h1 className="mt-4 font-display text-5xl font-normal leading-[0.95] tracking-tight text-ink sm:text-[3.5rem] xl:text-[4.15rem]">
+                <h1 className="mt-5 font-display text-5xl font-normal leading-[0.96] tracking-tight text-ink sm:text-[3.6rem] xl:text-[4.2rem]">
                   Apparel Manufacturing &amp;{' '}
                   <span className="italic text-cerulean">Product Development</span>.
                 </h1>
 
-                <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-ash sm:text-[15px]">
-                  Private-label woven fashion, tailored menswear, sublimated athletic
-                  jerseys, and GOTS-certified hoodies made in India with 7–14 day
-                  sampling and zero buying-agent markups.
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-ash sm:text-base">
+                  Private-label woven fashion, tailored menswear, sublimated jerseys,
+                  and GOTS hoodies crafted in India with 7–14 day sampling and zero
+                  middlemen.
                 </p>
 
-                <div className="mt-4 border-l-4 border-coral bg-paper px-4 py-2.5">
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cerulean">
+                <div className="mt-6 border-l-2 border-coral pl-4 py-1">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ash">
                     Direct Factory Standard
                   </div>
-                  <div className="mt-0.5 text-xs font-medium text-ink sm:text-sm">
+                  <div className="mt-0.5 text-sm font-medium text-ink">
                     <TypewriterBanner strings={ETHICS_TYPEWRITER_STRINGS} />
                   </div>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-3">
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <a
                     href="#start"
                     className="inline-flex items-center gap-2 bg-cerulean px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-cerulean-deep"
@@ -245,7 +243,7 @@ export function JerseyShowcaseSection() {
                   </a>
                   <a
                     href="#start"
-                    className="inline-flex items-center gap-2 border border-coral bg-coral/20 px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-coral"
+                    className="inline-flex items-center gap-2 border border-ink/20 bg-paper px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-coral hover:bg-coral/20"
                   >
                     <Upload className="h-3.5 w-3.5" />
                     Upload Tech Pack
@@ -253,27 +251,26 @@ export function JerseyShowcaseSection() {
                 </div>
               </div>
 
-              <div className="mt-6 border-t hairline-light pt-4">
-                <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+              {/* Clean 3-stat architectural footer strip */}
+              <div className="mt-8 border-t hairline-light pt-5">
+                <div className="grid grid-cols-3 gap-6">
                   {[
-                    { k: '30+ Yrs', l: 'Heritage' },
-                    { k: '65K+', l: 'Pcs / Mo' },
-                    { k: '3,000+', l: 'Patterns' },
-                    { k: '7–14d', l: 'Sampling' },
-                    { k: 'SEDEX', l: '& GOTS' },
+                    { k: '65,000+', l: 'Monthly Output' },
+                    { k: '7–14d', l: 'Sample Turnaround' },
+                    { k: 'SEDEX · GOTS', l: 'Audited Floors' },
                   ].map((stat) => (
                     <div key={stat.l}>
-                      <div className="font-display text-2xl font-medium text-cerulean">
+                      <div className="font-display text-2xl font-medium text-cerulean sm:text-3xl">
                         {stat.k}
                       </div>
-                      <div className="text-[10px] uppercase tracking-[0.12em] text-ash">
+                      <div className="mt-0.5 text-[10px] uppercase tracking-[0.14em] text-ash">
                         {stat.l}
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-4 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-ash">
+                <div className="mt-5 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-ash">
                   <ArrowDown className="h-3.5 w-3.5 text-coral" />
                   Scroll to inspect stitching, sublimation &amp; fabric finishes
                 </div>
@@ -288,8 +285,8 @@ export function JerseyShowcaseSection() {
                 <article
                   key={chap.id}
                   id={chap.id}
-                  className={`flex min-h-[68vh] scroll-mt-24 flex-col justify-center border-t hairline-light py-12 transition-opacity duration-300 ${
-                    isCurrent ? 'opacity-100' : 'opacity-75 lg:opacity-70'
+                  className={`flex min-h-[70vh] scroll-mt-24 flex-col justify-center border-t hairline-light py-14 transition-opacity duration-300 ${
+                    isCurrent ? 'opacity-100' : 'opacity-70'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -302,18 +299,19 @@ export function JerseyShowcaseSection() {
                     </span>
                   </div>
 
-                  <h2 className="mt-4 font-display text-4xl font-normal leading-[1.03] text-ink sm:text-5xl">
+                  <h2 className="mt-5 font-display text-4xl font-normal leading-[1.04] text-ink sm:text-5xl">
                     {chap.title}{' '}
                     <span className="italic text-cerulean">{chap.accentWord}</span>.
                   </h2>
 
-                  <p className="mt-3.5 text-sm leading-relaxed text-ash sm:text-[15px]">
+                  <p className="mt-4 text-sm leading-relaxed text-ash sm:text-base">
                     {chap.body}
                   </p>
 
-                  <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {/* Open borderless spec row */}
+                  <div className="mt-8 grid grid-cols-1 gap-5 border-t hairline-light pt-5 sm:grid-cols-3">
                     {chap.specs.map((sp) => (
-                      <div key={sp.k} className="border hairline-light bg-paper p-3.5">
+                      <div key={sp.k}>
                         <div className="text-[10px] uppercase tracking-[0.14em] text-ash">
                           {sp.k}
                         </div>
@@ -325,20 +323,17 @@ export function JerseyShowcaseSection() {
                   </div>
 
                   {isLast && (
-                    <div className="mt-7 border hairline-light bg-paper p-5">
+                    <div className="mt-8 border hairline-light bg-paper p-6">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cerulean">
-                          Colourway &amp; Fabric Finish Selector
+                          Colourway &amp; Fabric Finish
                         </span>
-                        <span className="bg-coral/25 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
+                        <span className="bg-coral/25 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
                           165 – 240 GSM
                         </span>
                       </div>
 
                       <div className="mt-4 flex flex-wrap items-center gap-2 border-b hairline-light pb-4">
-                        <span className="mr-1 text-[10px] font-medium uppercase tracking-[0.14em] text-ash">
-                          Shade:
-                        </span>
                         {JERSEY_COLORWAYS.map((c) => {
                           const active = c.id === selectedColorway.id;
                           return (
@@ -392,10 +387,7 @@ export function JerseyShowcaseSection() {
                         })}
                       </div>
 
-                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t hairline-light pt-3">
-                        <span className="text-[11px] text-ash">
-                          {selectedColorway.fabricNote}
-                        </span>
+                      <div className="mt-4 flex items-center justify-end border-t hairline-light pt-3">
                         <a
                           href="#start"
                           className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-cerulean hover:underline"

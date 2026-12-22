@@ -5,19 +5,15 @@ import {
   ChevronDown,
   Download,
   FileCheck2,
-  FileText,
   Lock,
   MessageCircle,
   Upload,
-  X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
-  BUYER_DECKS,
   FAQ_ITEMS,
   PRODUCT_CATEGORIES,
   SITE_META,
-  type BuyerDeckResource,
 } from '@/data/manufacturer';
 
 interface PortalAndFooterProps {
@@ -40,7 +36,6 @@ export function PortalAndFooterSection({
   preselectedCategory,
 }: PortalAndFooterProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [activeDeck, setActiveDeck] = useState<BuyerDeckResource | null>(null);
 
   const [fullName, setFullName] = useState('');
   const [company, setCompany] = useState('');
@@ -87,167 +82,24 @@ export function PortalAndFooterSection({
     setSubmittedRef(refId);
   };
 
-  const handleDownloadDeckSpec = (deck: BuyerDeckResource) => {
-    const content = [
-      `ASTRA APPAREL — ${deck.title.toUpperCase()}`,
-      `============================================================`,
-      `Summary: ${deck.subtitle}`,
-      `Factories: ${SITE_META.noidaAddress} | ${SITE_META.ludhianaAddress}`,
-      `Contact: ${SITE_META.email} | ${SITE_META.phone}`,
-      ``,
-      `KEY SPECIFICATIONS:`,
-      ...deck.highlights.map((h, i) => `  ${i + 1}. ${h}`),
-      ``,
-      `Monthly Capacity: ${SITE_META.monthlyCapacity} pcs`,
-      `On-Time Dispatch: ${SITE_META.onTimeRate} | Defect Rate: ${SITE_META.defectRate}`,
-    ].join('\n');
-
-    downloadTextDossier(`${deck.id}-astra-apparel.txt`, content);
-  };
-
   return (
     <>
-      {/* 1. BUYER RESOURCES & FAQ */}
-      <section
-        id="resources"
-        className="border-b hairline-light bg-sand py-24 text-ink"
-      >
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cerulean">
-                Buyer Resources
-              </p>
-              <h2 className="mt-2 font-display text-4xl font-normal sm:text-5xl">
-                Specifications ready to{' '}
-                <span className="italic text-cerulean">share internally</span>.
-              </h2>
-            </div>
-            <p className="max-w-sm text-xs leading-relaxed text-ash">
-              Review corporate credentials, factory capacities, and audit summaries
-              or download plain-text spec sheets.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {BUYER_DECKS.map((deck) => (
-              <div
-                key={deck.id}
-                className="flex flex-col justify-between border hairline-light bg-paper p-6 transition-colors hover:border-cerulean"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-[11px] font-medium text-cerulean">
-                    <span className="inline-flex items-center gap-1.5">
-                      <FileText className="h-3.5 w-3.5" />
-                      {deck.size}
-                    </span>
-                    <span className="text-ash">2026</span>
-                  </div>
-                  <h3 className="mt-4 font-display text-2xl font-medium text-ink">
-                    {deck.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ash">
-                    {deck.subtitle}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex items-center gap-2 border-t hairline-light pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setActiveDeck(deck)}
-                    className="flex-1 border border-cerulean/30 bg-bone py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-cerulean transition-colors hover:bg-cerulean hover:text-white"
-                  >
-                    Preview Spec
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Download ${deck.title}`}
-                    onClick={() => handleDownloadDeckSpec(deck)}
-                    className="flex h-8 w-9 items-center justify-center border border-coral/50 bg-coral/25 text-ink transition-colors hover:bg-coral"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* FAQ Accordion */}
-          <div className="mt-20 grid grid-cols-1 gap-10 border-t hairline-light pt-16 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cerulean">
-                Frequently Asked
-              </p>
-              <h3 className="mt-2 font-display text-4xl font-normal leading-tight text-ink">
-                What sourcing managers{' '}
-                <span className="italic text-cerulean">ask first</span>.
-              </h3>
-              <p className="mt-4 text-xs leading-relaxed text-ash sm:text-sm">
-                Need immediate clarification on yarn weights, lab-dips, or export
-                schedules? Reach our merchandising team directly on WhatsApp.
-              </p>
-              <a
-                href={`https://wa.me/${SITE_META.whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2.5 border border-[#1E8E49]/40 bg-paper px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#176E38] transition-colors hover:bg-[#176E38] hover:text-white"
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp · {SITE_META.phone}
-              </a>
-            </div>
-
-            <div className="space-y-3 lg:col-span-7">
-              {FAQ_ITEMS.map((item, idx) => {
-                const open = openFaq === idx;
-                return (
-                  <div
-                    key={item.q}
-                    className="border hairline-light bg-paper transition-colors"
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={open}
-                      onClick={() => setOpenFaq(open ? null : idx)}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-                    >
-                      <span className="text-sm font-medium text-ink">{item.q}</span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-cerulean transition-transform duration-300 ${
-                          open ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-                    {open && (
-                      <div className="border-t hairline-light px-5 py-4 text-xs leading-relaxed text-ash sm:text-sm">
-                        {item.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. TECH PACK UPLOAD & QUOTE FORM */}
-      <section id="start" className="border-b hairline-light bg-bone py-24 text-ink">
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+      {/* 1. TECH PACK UPLOAD & QUOTE STUDIO */}
+      <section id="start" className="border-b hairline-light bg-bone py-28 text-ink lg:py-36">
+        <div className="mx-auto max-w-[1360px] px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="flex flex-col justify-between border border-cerulean/25 bg-sand p-8 text-ink lg:col-span-5 lg:p-10">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cerulean">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cerulean">
                   Start Your Collection
                 </span>
                 <h2 className="mt-3 font-display text-4xl font-normal leading-tight sm:text-5xl">
                   Upload your <span className="italic text-cerulean">Tech Pack</span>{' '}
                   now.
                 </h2>
-                <p className="mt-4 text-xs leading-relaxed text-ash sm:text-sm">
-                  One PDF or CAD measurement sheet replaces dozens of emails. Our
-                  senior merchandising head reviews every inquiry within 24 business
-                  hours.
+                <p className="mt-4 text-sm leading-relaxed text-ash">
+                  Share a PDF or CAD measurement sheet. Our merchandising head reviews
+                  every inquiry within 24 business hours.
                 </p>
 
                 <label
@@ -299,10 +151,7 @@ export function PortalAndFooterSection({
                 </label>
 
                 <div className="mt-6 border hairline-light bg-paper p-5">
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-cerulean">
-                    Sampling Summary
-                  </div>
-                  <div className="mt-3 space-y-2 text-xs">
+                  <div className="space-y-2.5 text-xs">
                     <div className="flex justify-between gap-3">
                       <span className="text-ash">Selected Category</span>
                       <span className="text-right font-semibold text-ink">
@@ -328,7 +177,7 @@ export function PortalAndFooterSection({
               <div className="mt-8 flex items-center gap-2 border-t hairline-light pt-5 text-xs text-ash">
                 <Lock className="h-3.5 w-3.5 shrink-0 text-cerulean" />
                 <span>
-                  Covered under mutual NDA · Merchandising Desk:{' '}
+                  Covered under mutual NDA ·{' '}
                   <strong className="text-ink">{SITE_META.email}</strong>
                 </span>
               </div>
@@ -530,12 +379,62 @@ export function PortalAndFooterSection({
               )}
             </div>
           </div>
+
+          {/* Concise 4-Item FAQ Row */}
+          <div className="mt-24 grid grid-cols-1 gap-10 border-t hairline-light pt-16 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cerulean">
+                Frequently Asked
+              </p>
+              <h3 className="mt-2 font-display text-4xl font-normal leading-tight text-ink">
+                What sourcing managers{' '}
+                <span className="italic text-cerulean">ask first</span>.
+              </h3>
+              <a
+                href={`https://wa.me/${SITE_META.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2.5 border border-[#1E8E49]/40 bg-paper px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#176E38] transition-colors hover:bg-[#176E38] hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp · {SITE_META.phone}
+              </a>
+            </div>
+
+            <div className="divide-y hairline-light border-y hairline-light lg:col-span-7">
+              {FAQ_ITEMS.slice(0, 4).map((item, idx) => {
+                const open = openFaq === idx;
+                return (
+                  <div key={item.q}>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setOpenFaq(open ? null : idx)}
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                    >
+                      <span className="text-sm font-medium text-ink">{item.q}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-cerulean transition-transform duration-300 ${
+                          open ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {open && (
+                      <div className="pb-5 text-sm leading-relaxed text-ash">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 3. WARM STONE FOOTER */}
-      <footer className="bg-sand pb-10 pt-20 text-ink">
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+      {/* 2. AIRY FOOTER */}
+      <footer className="bg-sand pb-12 pt-20 text-ink">
+        <div className="mx-auto max-w-[1360px] px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-10 border-b hairline-light pb-14 md:grid-cols-12">
             <div className="md:col-span-5">
               <div className="flex items-center gap-3">
@@ -582,12 +481,12 @@ export function PortalAndFooterSection({
                 </li>
                 <li>
                   <a href="#specialisations" className="hover:text-cerulean">
-                    12 Specialisations
+                    Capabilities
                   </a>
                 </li>
                 <li>
                   <a href="#lookbook" className="hover:text-cerulean">
-                    Product Lookbook
+                    Lookbook
                   </a>
                 </li>
                 <li>
@@ -634,56 +533,6 @@ export function PortalAndFooterSection({
           </div>
         </div>
       </footer>
-
-      {activeDeck && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="deck-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4 backdrop-blur-sm"
-          onClick={() => setActiveDeck(null)}
-        >
-          <div
-            className="relative w-full max-w-xl border border-cerulean/40 bg-bone p-8 text-ink shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              aria-label="Close spec preview"
-              onClick={() => setActiveDeck(null)}
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center border border-ink/20 bg-paper hover:bg-cerulean hover:text-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cerulean">
-              {activeDeck.format} · {activeDeck.size}
-            </span>
-            <h3
-              id="deck-modal-title"
-              className="mt-2 font-display text-3xl font-medium text-ink"
-            >
-              {activeDeck.title}
-            </h3>
-            <p className="mt-2 text-xs text-ash">{activeDeck.subtitle}</p>
-            <ul className="mt-6 space-y-2.5 border-y hairline-light py-5">
-              {activeDeck.highlights.map((hl) => (
-                <li key={hl} className="flex items-center gap-2.5 text-xs text-ink">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-cerulean" />
-                  <span>{hl}</span>
-                </li>
-              ))}
-            </ul>
-            <button
-              type="button"
-              onClick={() => handleDownloadDeckSpec(activeDeck)}
-              className="mt-6 flex w-full items-center justify-center gap-2 bg-cerulean py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white hover:bg-cerulean-deep"
-            >
-              <Download className="h-4 w-4" />
-              Download Spec Sheet
-            </button>
-          </div>
-        </div>
-      )}
     </>
   );
 }

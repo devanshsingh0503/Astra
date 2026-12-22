@@ -22,7 +22,7 @@ export function LookbookSection({ onSelectQuoteCategory }: LookbookSectionProps)
 
   const items =
     division === 'All'
-      ? PRODUCT_CATEGORIES
+      ? PRODUCT_CATEGORIES.slice(0, 6)
       : PRODUCT_CATEGORIES.filter((c) => c.division === division);
 
   const handleRequestCategory = (catName: string) => {
@@ -32,15 +32,15 @@ export function LookbookSection({ onSelectQuoteCategory }: LookbookSectionProps)
   };
 
   return (
-    <section id="lookbook" className="border-b hairline-light bg-bone py-24 text-ink">
-      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+    <section id="lookbook" className="border-b hairline-light bg-bone py-28 text-ink lg:py-36">
+      <div className="mx-auto max-w-[1360px] px-6 lg:px-12">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cerulean">
-              Product Lookbook &amp; Programme Specs
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cerulean">
+              Product Lookbook
             </p>
             <h2 className="mt-2 font-display text-4xl font-normal leading-tight sm:text-5xl">
-              Eight manufacturing programmes.{' '}
+              Signature manufacturing programmes.{' '}
               <span className="italic text-cerulean">One quality standard</span>.
             </h2>
           </div>
@@ -66,48 +66,48 @@ export function LookbookSection({ onSelectQuoteCategory }: LookbookSectionProps)
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((cat) => (
             <div
               key={cat.slug}
-              className="group flex flex-col justify-between overflow-hidden border hairline-light bg-paper transition-all duration-300 hover:border-cerulean"
+              className="group flex flex-col justify-between overflow-hidden border hairline-light bg-paper transition-colors hover:border-cerulean"
             >
               <div>
-                <div className="relative h-72 overflow-hidden bg-sand">
+                <div className="relative h-80 overflow-hidden bg-sand">
                   <img
                     src={cat.image}
                     alt={cat.name}
                     className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     decoding="async"
                   />
-                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-paper/95 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink backdrop-blur-xs">
+                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-paper/95 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink backdrop-blur-xs">
                     <span>{cat.programme}</span>
                     <span className="text-cerulean">{cat.gsmRange}</span>
                   </div>
                 </div>
 
-                <div className="p-5">
+                <div className="p-6">
                   <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-ash">
                     {cat.division}
                   </div>
-                  <h3 className="mt-1 font-display text-2xl font-medium text-ink">
+                  <h3 className="mt-1.5 font-display text-2xl font-medium text-ink">
                     {cat.name}
                   </h3>
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ash">
+                  <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-ash">
                     {cat.description}
                   </p>
                 </div>
               </div>
 
-              <div className="border-t hairline-light px-5 py-4">
-                <div className="flex items-center justify-between text-[11px] font-medium text-ink/85">
+              <div className="border-t hairline-light px-6 py-4">
+                <div className="flex items-center justify-between text-xs font-medium text-ink/85">
                   <span>MOQ · {cat.moq}</span>
                   <span className="font-semibold text-cerulean">Cap · {cat.capacity}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveSpec(cat)}
-                  className="mt-3 flex w-full items-center justify-center gap-2 border hairline-light bg-bone py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-cerulean hover:bg-cerulean hover:text-white"
+                  className="mt-3.5 flex w-full items-center justify-center gap-2 border hairline-light bg-bone py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-cerulean hover:bg-cerulean hover:text-white"
                 >
                   Inspect Fabric &amp; Specs
                   <ArrowUpRight className="h-3.5 w-3.5" />
