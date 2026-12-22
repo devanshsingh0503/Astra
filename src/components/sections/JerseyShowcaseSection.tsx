@@ -10,12 +10,12 @@ import {
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import type { RenderInspectMode } from '@/components/three/JerseyCanvas';
+import { MagneticAction } from '@/components/ui/MagneticAction';
 import { TypewriterBanner } from '@/components/ui/TypewriterBanner';
 import {
   ETHICS_TYPEWRITER_STRINGS,
   JERSEY_CHAPTERS,
   JERSEY_COLORWAYS,
-  SITE_META,
   TEXTILE_FINISH_PRESETS,
 } from '@/data/manufacturer';
 
@@ -94,16 +94,16 @@ export function JerseyShowcaseSection() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative border-b hairline-light bg-bone text-ink"
+      className="atelier-weave atelier-glow-coral relative border-b hairline-light bg-bone text-ink"
     >
-      <div className="mx-auto max-w-[1360px] px-6 pt-22 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto max-w-[1360px] px-4 pt-20 sm:px-6 sm:pt-22 lg:px-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14">
           {/* LEFT / STICKY STUDIO CYCLORAMA */}
           <div
             id="jersey-stage"
             className="lg:col-span-7 lg:sticky lg:top-22 lg:h-[calc(100dvh-6.5rem)] lg:self-start"
           >
-            <div className="relative flex h-[54vh] min-h-[400px] flex-col overflow-hidden rounded-3xl border hairline-light bg-[radial-gradient(circle_at_50%_42%,#FAF9F6_0%,#EAE6DE_62%,#DDD7CB_100%)] p-4 sm:h-[60vh] lg:h-full lg:p-6">
+            <div className="atelier-card relative flex h-[48vh] min-h-[340px] flex-col overflow-hidden rounded-3xl border border-cerulean/18 bg-[radial-gradient(circle_at_48%_36%,#FFFDF9_0%,#F2EDE4_56%,#E0D8C9_100%)] p-3.5 sm:h-[56vh] sm:min-h-[420px] sm:p-5 lg:h-full lg:p-6">
               {/* Top Stage Controls */}
               <div className="relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-2.5">
                 <div className="flex items-center gap-3">
@@ -115,7 +115,7 @@ export function JerseyShowcaseSection() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1 rounded-full border hairline-light bg-paper/90 p-1">
+                <div className="flex items-center gap-1 rounded-full border border-cerulean/15 bg-paper/95 p-1 shadow-xs">
                   {RENDER_MODES.map((m) => (
                     <button
                       key={m.id}
@@ -157,8 +157,8 @@ export function JerseyShowcaseSection() {
               </div>
 
               {/* Bottom Swatch Bar */}
-              <div className="relative z-10 flex shrink-0 flex-col gap-2.5 rounded-2xl border hairline-light bg-paper/85 px-4 py-2.5 backdrop-blur-xs sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-wrap items-center gap-2.5">
+              <div className="relative z-10 flex shrink-0 flex-col gap-2 rounded-2xl border hairline-light bg-paper/90 px-3.5 py-2.5 backdrop-blur-xs sm:flex-row sm:items-center sm:justify-between sm:px-4">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ash">
                     Colour:
                   </span>
@@ -171,24 +171,26 @@ export function JerseyShowcaseSection() {
                         aria-label={`Select ${c.name} colour`}
                         title={`${c.name} (${c.pantone})`}
                         onClick={() => setSelectedColorway(c)}
-                        className={`h-5 w-5 rounded-full border transition-transform ${
+                        className={`h-6 w-6 rounded-full border transition-transform sm:h-5 sm:w-5 ${
                           active
-                            ? 'scale-125 border-cerulean ring-2 ring-coral'
+                            ? 'scale-120 border-cerulean ring-2 ring-coral'
                             : 'border-ink/25 hover:scale-110'
                         }`}
                         style={{ backgroundColor: c.hex }}
                       />
                     );
                   })}
-                  <span className="ml-1 text-xs font-semibold text-ink">
+                  <span className="ml-0.5 text-xs font-semibold text-ink">
                     {selectedColorway.name}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center justify-between gap-3 sm:justify-end">
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-ash">
                     <Move3d className="h-3.5 w-3.5 text-cerulean" />
-                    Drag to spin · Scroll
+                    <span>
+                      <span className="hidden sm:inline">Drag to </span>spin · Scroll
+                    </span>
                   </span>
                   <div className="flex items-center gap-2 text-[10px] font-semibold text-cerulean">
                     <span>{currentChapter.index}</span>
@@ -205,74 +207,97 @@ export function JerseyShowcaseSection() {
             </div>
           </div>
 
-          {/* RIGHT / AIRY HERO + 4 SCROLL CHAPTERS */}
-          <div className="flex flex-col pb-32 lg:col-span-5">
-            <div className="flex min-h-[calc(100dvh-6.5rem)] flex-col justify-between pb-8 pt-2 lg:pt-4">
+          {/* RIGHT / LUXURY ATELIER HERO + 4 SCROLL CHAPTERS */}
+          <div className="flex flex-col pb-14 lg:col-span-5 lg:pb-32">
+            <div className="flex flex-col justify-between gap-7 pb-4 pt-1 lg:min-h-[calc(100dvh-6.5rem)] lg:gap-0 lg:pb-6 lg:pt-2">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cerulean">
-                  {SITE_META.established} · {SITE_META.hubs}
-                </p>
+                {/* Editorial Heritage Dateline */}
+                <div className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em]">
+                  <span className="font-display text-sm italic text-coral-deep">
+                    Est. 1995
+                  </span>
+                  <span className="h-px flex-1 bg-ink/15" />
+                  <span className="text-cerulean">Noida NCR · Ludhiana</span>
+                </div>
 
-                <h1 className="mt-5 font-display text-5xl font-normal leading-[0.96] tracking-tight text-ink sm:text-[3.6rem] xl:text-[4.2rem]">
-                  Apparel Manufacturing &amp;{' '}
-                  <span className="italic text-cerulean">Product Development</span>.
+                {/* Display Headline */}
+                <h1 className="mt-5 font-display text-[2.45rem] font-light leading-[0.96] tracking-[-0.02em] text-ink sm:mt-6 sm:text-[3.5rem] xl:text-[4.25rem]">
+                  Apparel Manufacturing{' '}
+                  <span className="text-coral">&amp;</span>{' '}
+                  <span className="block italic text-cerulean">
+                    Product Development<span className="not-italic text-coral">.</span>
+                  </span>
                 </h1>
 
-                <p className="mt-5 max-w-lg text-sm leading-relaxed text-ash sm:text-base">
-                  Private-label woven fashion, tailored menswear, sublimated jerseys,
-                  and GOTS hoodies crafted in India with 7–14 day sampling and zero
-                  middlemen.
+                <p className="mt-5 max-w-[30rem] text-[15px] leading-[1.65] text-ash">
+                  Private-label woven fashion, tailored menswear, sublimated
+                  jerseys, and GOTS hoodies crafted in India with 7–14 day
+                  sampling and direct factory pricing.
                 </p>
 
-                <div className="mt-6 border-l-2 border-coral pl-4 py-1">
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ash">
-                    Direct Factory Standard
-                  </div>
-                  <div className="mt-0.5 text-sm font-medium text-ink">
-                    <TypewriterBanner strings={ETHICS_TYPEWRITER_STRINGS} />
+                {/* Tactile Standard Card */}
+                <div className="atelier-card mt-6 flex items-center gap-4 rounded-2xl border border-ink/10 bg-paper px-5 py-3.5">
+                  <span
+                    aria-hidden="true"
+                    className="h-8 w-[3px] shrink-0 rounded-full bg-gradient-to-b from-cerulean to-coral"
+                  />
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cerulean">
+                      Direct Factory Standard
+                    </div>
+                    <div className="mt-0.5 truncate text-xs font-medium text-ink sm:text-[13px]">
+                      <TypewriterBanner strings={ETHICS_TYPEWRITER_STRINGS} />
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                  <a
+                {/* Elevated Magnetic CTAs */}
+                <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+                  <MagneticAction
                     href="#start"
-                    className="inline-flex items-center gap-2 rounded-full bg-cerulean px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-cerulean-deep"
+                    className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#226192] to-[#173F62] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-[0_12px_26px_-8px_rgba(23,63,98,0.55)] transition-all hover:from-[#EF8557] hover:to-[#C9582A] sm:w-auto"
                   >
                     Start Your Collection
                     <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                  <a
+                  </MagneticAction>
+                  <MagneticAction
                     href="#start"
-                    className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-paper px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-coral hover:bg-coral/20"
+                    className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-cerulean/25 bg-paper px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink shadow-xs transition-colors hover:border-coral hover:bg-coral-wash/40 sm:w-auto"
                   >
-                    <Upload className="h-3.5 w-3.5" />
+                    <Upload className="h-3.5 w-3.5 text-cerulean" />
                     Upload Tech Pack
-                  </a>
+                  </MagneticAction>
                 </div>
               </div>
 
-              {/* Clean 3-stat architectural footer strip */}
-              <div className="mt-8 border-t hairline-light pt-5">
-                <div className="grid grid-cols-3 gap-6">
-                  {[
-                    { k: '65,000+', l: 'Monthly Output' },
-                    { k: '7–14d', l: 'Sample Turnaround' },
-                    { k: 'SEDEX · GOTS', l: 'Audited Floors' },
-                  ].map((stat) => (
-                    <div key={stat.l}>
-                      <div className="font-display text-2xl font-medium text-cerulean sm:text-3xl">
-                        {stat.k}
+              {/* Balanced Editorial Metrics Plinth */}
+              <div className="mt-4 lg:mt-8">
+                <div className="atelier-card relative overflow-hidden rounded-2xl border border-cerulean/18 bg-paper py-3.5 sm:py-4">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-cerulean via-coral to-cerulean"
+                  />
+                  <div className="grid grid-cols-3 divide-x divide-cerulean/12">
+                    {[
+                      { k: '65,000+', l: 'Monthly Output' },
+                      { k: '7–14 Days', l: 'Sample TAT' },
+                      { k: 'SEDEX', l: '& GOTS Certified' },
+                    ].map((stat) => (
+                      <div key={stat.l} className="px-2.5 sm:px-5">
+                        <div className="whitespace-nowrap font-display text-[1.1rem] font-medium tracking-tight text-cerulean sm:text-xl xl:text-[1.45rem]">
+                          {stat.k}
+                        </div>
+                        <div className="mt-1 text-[9px] font-medium uppercase tracking-[0.1em] text-ash sm:text-[10px] sm:tracking-[0.12em]">
+                          {stat.l}
+                        </div>
                       </div>
-                      <div className="mt-0.5 text-[10px] uppercase tracking-[0.14em] text-ash">
-                        {stat.l}
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
 
-                <div className="mt-5 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-ash">
+                <div className="mt-4 flex items-center gap-2.5 pl-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ash">
                   <ArrowDown className="h-3.5 w-3.5 text-coral" />
-                  Scroll to inspect stitching, sublimation &amp; fabric finishes
+                  <span>Scroll to inspect seams, sublimation &amp; finishes</span>
                 </div>
               </div>
             </div>
@@ -285,16 +310,22 @@ export function JerseyShowcaseSection() {
                 <article
                   key={chap.id}
                   id={chap.id}
-                  className={`flex min-h-[70vh] scroll-mt-24 flex-col justify-center border-t hairline-light py-14 transition-opacity duration-300 ${
-                    isCurrent ? 'opacity-100' : 'opacity-70'
+                  className={`flex scroll-mt-24 flex-col justify-center border-t hairline-light py-10 transition-opacity duration-300 sm:py-12 lg:min-h-[70vh] lg:py-14 ${
+                    isCurrent ? 'opacity-100' : 'opacity-80 lg:opacity-70'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cerulean">
+                    <span
+                      className={`rounded-full px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                        isCurrent
+                          ? 'bg-cerulean text-white'
+                          : 'bg-paper text-cerulean'
+                      }`}
+                    >
                       {chap.index}
                     </span>
-                    <span className="h-px flex-1 bg-ink/12" />
-                    <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-ash">
+                    <span className="h-px flex-1 bg-cerulean/20" />
+                    <span className="rounded-full bg-coral-wash/80 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-ink">
                       {chap.eyebrow}
                     </span>
                   </div>

@@ -10,6 +10,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { MagneticAction } from '@/components/ui/MagneticAction';
 import {
   FAQ_ITEMS,
   PRODUCT_CATEGORIES,
@@ -85,19 +86,20 @@ export function PortalAndFooterSection({
   return (
     <>
       {/* 1. TECH PACK UPLOAD & QUOTE STUDIO */}
-      <section id="start" className="border-b hairline-light bg-bone py-28 text-ink lg:py-36">
-        <div className="mx-auto max-w-[1360px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="flex flex-col justify-between rounded-2xl border border-cerulean/25 bg-sand p-8 text-ink lg:col-span-5 lg:p-10">
+      <section id="start" className="atelier-weave border-b hairline-light bg-bone py-16 text-ink sm:py-24 lg:py-36">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-12">
+          <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12">
+            <div className="atelier-card-dark flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#173F62] via-[#1C4D77] to-[#226192] p-6 text-bone sm:p-8 lg:col-span-5 lg:p-10">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cerulean">
+                <span className="inline-flex items-center gap-2 rounded-full border border-coral/40 bg-coral/15 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F6B292]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-coral" />
                   Start Your Collection
                 </span>
-                <h2 className="mt-3 font-display text-4xl font-normal leading-tight sm:text-5xl">
-                  Upload your <span className="italic text-cerulean">Tech Pack</span>{' '}
+                <h2 className="mt-4 font-display text-4xl font-normal leading-tight text-paper sm:text-5xl">
+                  Upload your <span className="italic text-[#F6B292]">Tech Pack</span>{' '}
                   now.
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-ash">
+                <p className="mt-4 text-sm leading-relaxed text-bone/80">
                   Share a PDF or CAD measurement sheet. Our merchandising head reviews
                   every inquiry within 24 business hours.
                 </p>
@@ -114,10 +116,10 @@ export function PortalAndFooterSection({
                     setDragActive(false);
                     handleFilePick(e.dataTransfer.files);
                   }}
-                  className={`mt-8 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed p-8 text-center transition-colors ${
+                  className={`mt-8 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${
                     dragActive
-                      ? 'border-cerulean bg-paper'
-                      : 'border-cerulean/40 bg-paper/90 hover:border-cerulean'
+                      ? 'border-coral bg-white text-ink'
+                      : 'border-coral/55 bg-paper text-ink hover:border-coral'
                   }`}
                 >
                   <input
@@ -139,7 +141,9 @@ export function PortalAndFooterSection({
                     </>
                   ) : (
                     <>
-                      <Upload className="h-7 w-7 text-cerulean" />
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-coral-wash text-cerulean">
+                        <Upload className="h-5 w-5" />
+                      </span>
                       <div className="mt-3 text-sm font-medium text-ink">
                         Drop your tech pack or click to browse
                       </div>
@@ -150,23 +154,23 @@ export function PortalAndFooterSection({
                   )}
                 </label>
 
-                <div className="mt-6 rounded-xl border hairline-light bg-paper p-5">
+                <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-xs">
                   <div className="space-y-2.5 text-xs">
                     <div className="flex justify-between gap-3">
-                      <span className="text-ash">Selected Category</span>
-                      <span className="text-right font-semibold text-ink">
+                      <span className="text-bone/75">Selected Category</span>
+                      <span className="text-right font-semibold text-paper">
                         {category}
                       </span>
                     </div>
                     <div className="flex justify-between gap-3">
-                      <span className="text-ash">Sample Lead Time</span>
-                      <span className="font-semibold text-cerulean">
+                      <span className="text-bone/75">Sample Lead Time</span>
+                      <span className="font-semibold text-[#F6B292]">
                         {estimatedSampleTat}
                       </span>
                     </div>
                     <div className="flex justify-between gap-3">
-                      <span className="text-ash">Pricing Model</span>
-                      <span className="font-medium text-ink">
+                      <span className="text-bone/75">Pricing Model</span>
+                      <span className="font-medium text-paper">
                         Direct Factory (0% Agent Markup)
                       </span>
                     </div>
@@ -174,16 +178,16 @@ export function PortalAndFooterSection({
                 </div>
               </div>
 
-              <div className="mt-8 flex items-center gap-2 border-t hairline-light pt-5 text-xs text-ash">
-                <Lock className="h-3.5 w-3.5 shrink-0 text-cerulean" />
+              <div className="mt-8 flex items-center gap-2 border-t border-white/15 pt-5 text-xs text-bone/80">
+                <Lock className="h-3.5 w-3.5 shrink-0 text-[#F6B292]" />
                 <span>
                   Covered under mutual NDA ·{' '}
-                  <strong className="text-ink">{SITE_META.email}</strong>
+                  <strong className="text-paper">{SITE_META.email}</strong>
                 </span>
               </div>
             </div>
 
-            <div className="rounded-2xl border hairline-light bg-paper p-8 lg:col-span-7 lg:p-10">
+            <div className="atelier-card rounded-3xl border border-cerulean/18 bg-paper p-6 sm:p-8 lg:col-span-7 lg:p-10">
               {submittedRef ? (
                 <div className="flex h-full flex-col items-start justify-center py-8">
                   <CheckCircle2 className="h-11 w-11 text-cerulean" />
@@ -201,7 +205,7 @@ export function PortalAndFooterSection({
                   </p>
 
                   <div className="mt-8 flex flex-wrap gap-3">
-                    <button
+                    <MagneticAction
                       type="button"
                       onClick={() => {
                         const summary = [
@@ -220,14 +224,14 @@ export function PortalAndFooterSection({
                     >
                       <Download className="h-4 w-4" />
                       Download Inquiry Receipt
-                    </button>
-                    <button
+                    </MagneticAction>
+                    <MagneticAction
                       type="button"
                       onClick={() => setSubmittedRef(null)}
                       className="rounded-full border border-ink/25 bg-bone px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink hover:border-cerulean"
                     >
                       Submit Another Style
-                    </button>
+                    </MagneticAction>
                   </div>
                 </div>
               ) : (
@@ -247,7 +251,7 @@ export function PortalAndFooterSection({
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="e.g. Elena Vance"
-                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-xl border hairline-light bg-bone px-3.5 py-2.5 text-base text-ink outline-none focus:border-cerulean sm:text-sm"
                         />
                       </label>
                       <label className="block">
@@ -259,7 +263,7 @@ export function PortalAndFooterSection({
                           value={company}
                           onChange={(e) => setCompany(e.target.value)}
                           placeholder="Your clothing label or retail group"
-                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-xl border hairline-light bg-bone px-3.5 py-2.5 text-base text-ink outline-none focus:border-cerulean sm:text-sm"
                         />
                       </label>
                       <label className="block">
@@ -272,7 +276,7 @@ export function PortalAndFooterSection({
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="sourcing@yourbrand.com"
-                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-xl border hairline-light bg-bone px-3.5 py-2.5 text-base text-ink outline-none focus:border-cerulean sm:text-sm"
                         />
                       </label>
                       <label className="block">
@@ -284,7 +288,7 @@ export function PortalAndFooterSection({
                           value={country}
                           onChange={(e) => setCountry(e.target.value)}
                           placeholder="USA / UK / Germany / UAE"
-                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-xl border hairline-light bg-bone px-3.5 py-2.5 text-base text-ink outline-none focus:border-cerulean sm:text-sm"
                         />
                       </label>
                     </div>
@@ -302,7 +306,7 @@ export function PortalAndFooterSection({
                         <select
                           value={category}
                           onChange={(e) => setCategory(e.target.value)}
-                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-xl border hairline-light bg-bone px-3 py-2.5 text-base text-ink outline-none focus:border-cerulean sm:text-sm"
                         >
                           {PRODUCT_CATEGORIES.map((c) => (
                             <option key={c.slug} value={c.name}>
@@ -318,7 +322,7 @@ export function PortalAndFooterSection({
                         <select
                           value={quantity}
                           onChange={(e) => setQuantity(e.target.value)}
-                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-xl border hairline-light bg-bone px-3 py-2.5 text-base text-ink outline-none focus:border-cerulean sm:text-sm"
                         >
                           <option>300 – 499 pcs (Capsule)</option>
                           <option>500 – 2,000 pcs</option>
@@ -333,7 +337,7 @@ export function PortalAndFooterSection({
                         <select
                           value={incoterm}
                           onChange={(e) => setIncoterm(e.target.value)}
-                          className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                          className="mt-1.5 w-full rounded-xl border hairline-light bg-bone px-3 py-2.5 text-base text-ink outline-none focus:border-cerulean sm:text-sm"
                         >
                           <option>FOB Nhava Sheva (Sea)</option>
                           <option>FCA New Delhi (Air Express)</option>
@@ -352,7 +356,7 @@ export function PortalAndFooterSection({
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Specify fabric composition, GSM, GOTS organic / micro-pique, sublimation crests, enzyme wash, or custom woven labels..."
-                        className="mt-1.5 w-full rounded-lg border hairline-light bg-bone px-3.5 py-2.5 text-sm text-ink outline-none focus:border-cerulean"
+                        className="mt-1.5 w-full rounded-xl border hairline-light bg-bone px-3.5 py-2.5 text-base text-ink outline-none focus:border-cerulean sm:text-sm"
                       />
                     </label>
                   </div>
@@ -368,12 +372,12 @@ export function PortalAndFooterSection({
                       <span>Execute mutual IP &amp; pattern NDA on first reply</span>
                     </label>
 
-                    <button
+                    <MagneticAction
                       type="submit"
                       className="rounded-full bg-cerulean px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-coral hover:text-ink"
                     >
                       Submit Collection Brief
-                    </button>
+                    </MagneticAction>
                   </div>
                 </form>
               )}
@@ -383,25 +387,26 @@ export function PortalAndFooterSection({
           {/* Concise 4-Item FAQ Row */}
           <div className="mt-24 grid grid-cols-1 gap-10 border-t hairline-light pt-16 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cerulean">
+              <span className="inline-flex items-center gap-2 rounded-full bg-coral-wash px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink">
+                <span className="h-1.5 w-1.5 rounded-full bg-coral" />
                 Frequently Asked
-              </p>
-              <h3 className="mt-2 font-display text-4xl font-normal leading-tight text-ink">
+              </span>
+              <h3 className="mt-3 font-display text-4xl font-normal leading-tight text-ink">
                 What sourcing managers{' '}
                 <span className="italic text-cerulean">ask first</span>.
               </h3>
-              <a
+              <MagneticAction
                 href={`https://wa.me/${SITE_META.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-[#1E8E49]/40 bg-paper px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#176E38] transition-colors hover:bg-[#176E38] hover:text-white"
+                className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-[#1E8E49]/40 bg-paper px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#176E38] shadow-xs transition-colors hover:bg-[#176E38] hover:text-white"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp · {SITE_META.phone}
-              </a>
+              </MagneticAction>
             </div>
 
-            <div className="divide-y hairline-light border-y hairline-light lg:col-span-7">
+            <div className="atelier-card divide-y hairline-light rounded-3xl border border-cerulean/15 bg-paper px-6 lg:col-span-7">
               {FAQ_ITEMS.slice(0, 4).map((item, idx) => {
                 const open = openFaq === idx;
                 return (
@@ -432,25 +437,35 @@ export function PortalAndFooterSection({
         </div>
       </section>
 
-      {/* 2. AIRY FOOTER */}
-      <footer className="bg-sand pb-12 pt-20 text-ink">
-        <div className="mx-auto max-w-[1360px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 border-b hairline-light pb-14 md:grid-cols-12">
+      {/* 2. HERITAGE SAPPHIRE FOOTER */}
+      <footer
+        className="relative overflow-hidden bg-[#143552] pb-10 pt-14 text-bone sm:pb-12 sm:pt-20"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(-45deg, rgba(255,255,255,0.022) 0px, rgba(255,255,255,0.022) 1px, transparent 1px, transparent 12px), linear-gradient(180deg, #173F62 0%, #143552 100%)',
+        }}
+      >
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#226192] via-[#EF8557] to-[#226192]"
+        />
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-12">
+          <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-14 md:grid-cols-12">
             <div className="md:col-span-5">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cerulean bg-paper">
-                  <span className="font-display text-2xl italic text-cerulean">A</span>
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-coral/40 bg-cerulean shadow-sm">
+                  <span className="font-display text-2xl italic text-paper">A</span>
                 </div>
                 <div>
-                  <div className="font-display text-2xl font-medium tracking-[0.16em] text-ink">
+                  <div className="font-display text-2xl font-medium tracking-[0.16em] text-paper">
                     ASTRA APPAREL
                   </div>
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cerulean">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F6B292]">
                     {SITE_META.established} · NOIDA &amp; LUDHIANA, INDIA
                   </div>
                 </div>
               </div>
-              <p className="mt-5 max-w-md text-xs leading-relaxed text-ash">
+              <p className="mt-5 max-w-md text-xs leading-relaxed text-bone/80">
                 Integrated clothing manufacturer and export house uniting private-label
                 woven fashion, athletic jerseys, GOTS organic fleece, and direct
                 door-to-door logistics.
@@ -460,7 +475,7 @@ export function PortalAndFooterSection({
                   (cert) => (
                     <span
                       key={cert}
-                      className="rounded-full border border-cerulean/25 bg-paper px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-cerulean"
+                      className="rounded-full border border-white/18 bg-white/8 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-paper"
                     >
                       {cert}
                     </span>
@@ -470,27 +485,27 @@ export function PortalAndFooterSection({
             </div>
 
             <div className="md:col-span-2">
-              <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cerulean">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F6B292]">
                 Navigation
               </div>
-              <ul className="mt-4 space-y-2.5 text-xs text-ash">
+              <ul className="mt-4 space-y-2.5 text-xs text-bone/80">
                 <li>
-                  <a href="#jersey-stage" className="hover:text-cerulean">
+                  <a href="#jersey-stage" className="transition-colors hover:text-[#F6B292]">
                     3D Sample
                   </a>
                 </li>
                 <li>
-                  <a href="#specialisations" className="hover:text-cerulean">
+                  <a href="#specialisations" className="transition-colors hover:text-[#F6B292]">
                     Capabilities
                   </a>
                 </li>
                 <li>
-                  <a href="#finishes" className="hover:text-cerulean">
+                  <a href="#finishes" className="transition-colors hover:text-[#F6B292]">
                     Fabric Finishes
                   </a>
                 </li>
                 <li>
-                  <a href="#factory" className="hover:text-cerulean">
+                  <a href="#factory" className="transition-colors hover:text-[#F6B292]">
                     Factory Tour
                   </a>
                 </li>
@@ -498,31 +513,31 @@ export function PortalAndFooterSection({
             </div>
 
             <div className="md:col-span-5">
-              <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cerulean">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F6B292]">
                 Manufacturing Facilities &amp; Contact
               </div>
               <div className="mt-4 grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
-                <div className="rounded-xl border hairline-light bg-paper p-4">
-                  <div className="font-semibold text-ink">
+                <div className="rounded-2xl border border-white/14 bg-white/7 p-4 backdrop-blur-xs">
+                  <div className="font-semibold text-paper">
                     Woven Atelier · Noida NCR
                   </div>
-                  <p className="mt-1 text-ash">{SITE_META.noidaAddress}</p>
+                  <p className="mt-1 text-bone/75">{SITE_META.noidaAddress}</p>
                 </div>
-                <div className="rounded-xl border hairline-light bg-paper p-4">
-                  <div className="font-semibold text-ink">
+                <div className="rounded-2xl border border-white/14 bg-white/7 p-4 backdrop-blur-xs">
+                  <div className="font-semibold text-paper">
                     Knit &amp; Sportswear Mill · Ludhiana
                   </div>
-                  <p className="mt-1 text-ash">{SITE_META.ludhianaAddress}</p>
+                  <p className="mt-1 text-bone/75">{SITE_META.ludhianaAddress}</p>
                 </div>
               </div>
-              <div className="mt-4 flex flex-wrap gap-6 text-xs font-semibold text-cerulean">
+              <div className="mt-4 flex flex-wrap gap-6 text-xs font-semibold text-[#F6B292]">
                 <span>{SITE_META.phone}</span>
                 <span>{SITE_META.email}</span>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 pt-6 text-[10px] uppercase tracking-[0.16em] text-ash sm:flex-row">
+          <div className="flex flex-col justify-between gap-3 pt-6 text-[10px] uppercase tracking-[0.16em] text-bone/70 sm:flex-row">
             <span>© 2026 ASTRA APPAREL · ALL RIGHTS RESERVED</span>
             <span>9AM – 7PM IST · MONDAY – SATURDAY · DIRECT EXPORT</span>
           </div>

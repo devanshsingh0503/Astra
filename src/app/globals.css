@@ -38,8 +38,12 @@
   --color-ash: #535E69;
   --color-cerulean: #226192;
   --color-cerulean-deep: #194A70;
+  --color-cerulean-rich: #173F62;
+  --color-cerulean-soft: #E3ECF3;
   --color-coral: #EF8557;
+  --color-coral-deep: #C9582A;
   --color-coral-soft: #F6B292;
+  --color-coral-wash: #FCE9DF;
 }
 
 @layer base {
@@ -69,6 +73,63 @@
 
 .hairline-light {
   border-color: rgba(24, 34, 44, 0.13);
+}
+
+.atelier-weave {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(34, 97, 146, 0.024) 0px,
+    rgba(34, 97, 146, 0.024) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+.atelier-card {
+  box-shadow:
+    0 18px 42px -18px rgba(23, 63, 98, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.atelier-card-dark {
+  box-shadow:
+    0 24px 56px -18px rgba(10, 29, 46, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.atelier-glow-coral {
+  background-image: radial-gradient(
+      circle at 12% 18%,
+      rgba(239, 133, 87, 0.11) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 82%,
+      rgba(34, 97, 146, 0.09) 0%,
+      transparent 44%
+    );
+}
+
+.nav-link-charm {
+  position: relative;
+}
+
+.nav-link-charm::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #EF8557;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-charm:hover::after {
+  transform: scaleX(1);
 }
 
 @keyframes marquee-scroll {
@@ -147,10 +208,97 @@
   animation: handoff-progress 4.4s linear forwards;
 }
 
+.animate-adv-progress {
+  transform-origin: left center;
+  animation: handoff-progress 3.8s linear forwards;
+}
+
+.animate-qc-progress {
+  transform-origin: left center;
+  animation: handoff-progress 3.8s linear forwards;
+}
+
+@keyframes qc-scan-sweep {
+  0% {
+    transform: translateX(-18px);
+  }
+  100% {
+    transform: translateX(46px);
+  }
+}
+
+.animate-qc-scan-sweep {
+  animation: qc-scan-sweep 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes seal-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.16) rotate(-14deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.animate-seal-stamp {
+  animation: seal-stamp 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes qc-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-qc-spin-slow {
+  transform-origin: center;
+  animation: qc-spin-slow 24s linear infinite;
+}
+
+@keyframes stitch-flow {
+  from {
+    stroke-dashoffset: 44;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-stitch-flow {
+  animation: stitch-flow 2.4s linear infinite;
+}
+
+@keyframes blueprint-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-blueprint-in {
+  animation: blueprint-in 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .skeleton-shimmer::after,
-  .animate-handoff-bar {
+  .animate-handoff-bar,
+  .animate-adv-progress,
+  .animate-qc-progress,
+  .animate-qc-scan-sweep,
+  .animate-seal-stamp,
+  .animate-qc-spin-slow,
+  .animate-stitch-flow,
+  .animate-blueprint-in {
     animation: none;
   }
 }
