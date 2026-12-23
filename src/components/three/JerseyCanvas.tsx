@@ -10,10 +10,11 @@ import type { JerseyColorway, TextileFinishPreset } from '@/data/manufacturer';
 export type RenderInspectMode = 'studio' | 'clay' | 'wireframe';
 
 interface JerseyCanvasProps {
-  readonly scrollProgressRef: React.MutableRefObject<number>;
+  readonly scrollProgressRef?: React.MutableRefObject<number>;
   readonly colorway: JerseyColorway;
   readonly finish: TextileFinishPreset;
   readonly renderMode: RenderInspectMode;
+  readonly autoRotate?: boolean;
   readonly resetSignal: number;
   readonly onReady?: () => void;
 }
@@ -70,6 +71,7 @@ export function JerseyCanvas({
   colorway,
   finish,
   renderMode,
+  autoRotate = true,
   resetSignal,
   onReady,
 }: JerseyCanvasProps) {
@@ -91,6 +93,8 @@ export function JerseyCanvas({
   const wireframeMaterialRef = useRef<THREE.MeshBasicMaterial | null>(null);
   const meshesRef = useRef<THREE.Mesh[]>([]);
   const dragOffsetRef = useRef<{ yaw: number; pitch: number }>({ yaw: 0, pitch: 0 });
+  const autoYawRef = useRef(0);
+  const autoRotateRef = useRef(autoRotate);
   const renderModeRef = useRef<RenderInspectMode>(renderMode);
   const finishRef = useRef<TextileFinishPreset>(finish);
 
@@ -132,7 +136,12 @@ export function JerseyCanvas({
   }, [renderMode]);
 
   useEffect(() => {
+    autoRotateRef.current = autoRotate;
+  }, [autoRotate]);
+
+  useEffect(() => {
     dragOffsetRef.current = { yaw: 0, pitch: 0 };
+    autoYawRef.current = 0;
   }, [resetSignal]);
 
   useEffect(() => {
@@ -409,7 +418,7 @@ export function JerseyCanvas({
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let lastTime = performance.now();
-    let curProgress = scrollProgressRef.current;
+    let curProgress = scrollProgressRef?.current ?? 0;
     let curRotY = KEYFRAMES[0]!.rotY;
     let curRotX = KEYFRAMES[0]!.rotX;
     let curCamZ = KEYFRAMES[0]!.camZ;
@@ -426,10 +435,19 @@ export function JerseyCanvas({
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
+      if (!dragging && autoRotateRef.current && !prefersReduced) {
+        autoYawRef.current += dt * 0.24;
+      }
+
       const lambda = prefersReduced ? 20 : 7.5;
-      curProgress = THREE.MathUtils.damp(curProgress, scrollProgressRef.current, lambda, dt);
+      curProgress = THREE.MathUtils.damp(
+        curProgress,
+        scrollProgressRef?.current ?? 0,
+        lambda,
+        dt,
+      );
       const target = sampleKeyframes(curProgress);
-      const targetYaw = target.rotY + dragOffsetRef.current.yaw;
+      const targetYaw = target.rotY + autoYawRef.current + dragOffsetRef.current.yaw;
       const targetPitch = target.rotX + dragOffsetRef.current.pitch;
 
       curRotY = THREE.MathUtils.damp(curRotY, targetYaw, lambda, dt);

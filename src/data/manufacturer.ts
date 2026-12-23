@@ -84,7 +84,7 @@ export interface FabricFinishSpec {
 export interface DepartmentTourItem {
   readonly id: number;
   readonly name: string;
-  readonly hub: 'Noida Atelier' | 'Ludhiana Knit Mill' | 'Central QC Lab';
+  readonly hub: 'Woven Studio' | 'Knit Mill' | 'Quality Lab';
   readonly kpi: string;
   readonly description: string;
   readonly image: string;
@@ -163,11 +163,10 @@ export interface TextileFinishPreset {
 
 export const SITE_META = {
   brand: 'ASTRA APPAREL',
-  tagline: 'Private Label Apparel & Technical Knitwear Manufacturer',
-  established: '1995 — 2026',
-  hubs: 'Noida NCR · Ludhiana, India',
-  noidaAddress: 'D-73 Sector-2, Noida 201301, NCR, India',
-  ludhianaAddress: '270-A, Industrial Area-A, Ludhiana 141003, Punjab, India',
+  tagline: 'Private Label Apparel & Technical Knitwear',
+  hubs: 'Direct Factory Studio · Global Export',
+  wovenUnit: 'Woven Tailoring & Dress Studio',
+  knitUnit: 'Technical Knit & Sublimation Mill',
   phone: '+91 98733 90038',
   whatsapp: '919873390038',
   email: 'merchandising@astraapparel.in',
@@ -319,8 +318,7 @@ export const TEXTILE_FINISH_PRESETS: readonly TextileFinishPreset[] = [
 ];
 
 export const GLANCE_STATS: readonly GlanceStat[] = [
-  { label: 'Combined Heritage', value: '30+ Yrs', sub: 'Ludhiana 1995 · Noida 2008' },
-  { label: 'Monthly Capacity', value: '65,000+', sub: 'Woven, Knit & Sportswear' },
+  { label: 'Production Scale', value: '65,000+', sub: 'Monthly woven & knit output' },
   { label: 'Annual Output', value: '7,80,000', sub: 'Garments exported yearly' },
   { label: 'Sampling Time', value: '7 – 14 Days', sub: '99% first-sample tech accuracy', accent: true },
   { label: 'Ready Patterns', value: '3,000+', sub: 'Base blocks across 12 categories' },
@@ -340,12 +338,12 @@ export const ANIMATED_COUNTERS: readonly AnimatedCounter[] = [
 ];
 
 export const BUYER_ADVANTAGES: readonly AdvantageItem[] = [
-  { code: '01', title: 'Direct Factory, Zero Brokers', description: 'Work directly with our Noida and Ludhiana production floors. No buying-agent markups or middleman delays.', sourceTag: 'Scale' },
-  { code: '02', title: 'Strict IP & NDA Confidentiality', description: 'Your tech packs and grading specs stay strictly internal, never circulated to outside jobbers.', sourceTag: 'Compliance' },
-  { code: '03', title: 'Flexible Capsule MOQs', description: 'Begin boutique runs from 300–500 pcs per style and scale smoothly into 50,000+ pc retail volumes.', sourceTag: 'Atelier' },
-  { code: '04', title: '7–14 Day Rapid Sampling', description: '99% first-sample measurement accuracy from your tech pack through in-house CAD pattern masters.', sourceTag: 'Atelier' },
-  { code: '05', title: '3,000+ Ready Pattern Blocks', description: 'Shorten development lead times with proven base blocks for jerseys, dresses, shirts, hoodies, and activewear.', sourceTag: 'Scale' },
-  { code: '06', title: '100+ Custom Fabric Options', description: 'Single jersey, French terry, interlock, cotton voile, linen, bamboo, recycled poly, and GOTS organic yarns.', sourceTag: 'Scale' },
+  { code: '01', title: 'Direct Factory, Zero Brokers', description: 'Work directly with our in-house production floors—no buying-agent markups or delays.', sourceTag: 'Scale' },
+  { code: '02', title: 'Strict IP & NDA Confidentiality', description: 'Tech packs and grading specs stay strictly internal, never shared with outside jobbers.', sourceTag: 'Compliance' },
+  { code: '03', title: 'Flexible Capsule MOQs', description: 'Start boutique runs from 300–500 pcs per style and scale smoothly into retail bulk.', sourceTag: 'Atelier' },
+  { code: '04', title: '7–14 Day Rapid Sampling', description: '99% first-sample accuracy from your tech pack via in-house CAD pattern masters.', sourceTag: 'Atelier' },
+  { code: '05', title: '3,000+ Ready Pattern Blocks', description: 'Accelerate launches with proven base blocks for jerseys, dresses, shirts, and fleece.', sourceTag: 'Scale' },
+  { code: '06', title: '100+ Custom Fabric Options', description: 'Micro-pique, French terry, cotton voile, linen, bamboo, and GOTS organic yarns.', sourceTag: 'Scale' },
   { code: '07', title: 'Technical & Chemical Finishes', description: 'DWR water resistance, UV 50+ protection, silver antimicrobial, fire retardant, and enzyme/acid washes.', sourceTag: 'Scale' },
   { code: '08', title: '1:1 Dedicated Merchandiser', description: 'One accountable merchandiser coordinates lab-dips, fit approvals, inline QC, and container booking.', sourceTag: 'Atelier' },
   { code: '09', title: 'SEDEX & GOTS Audited Floors', description: 'Verified fair wages, women empowerment across supervisory tiers, safe ventilation, and zero child labour.', sourceTag: 'Compliance' },
@@ -616,15 +614,15 @@ export const FABRIC_FINISHES: readonly FabricFinishSpec[] = [
 ];
 
 export const FACTORY_DEPARTMENTS: readonly DepartmentTourItem[] = [
-  { id: 1, name: 'Design & Tech Pack Studio', hub: 'Noida Atelier', kpi: '24h Feasibility Review', description: 'Mood boards, Pantone colour standards, and tech pack specification before sampling begins.', image: '/images/about-studio.avif' },
-  { id: 2, name: 'Pattern Engineering & Archive', hub: 'Ludhiana Knit Mill', kpi: '3,000+ Base Blocks', description: 'Master pattern cutters grading multi-region sizing (US, EU, UK, AU) with high marker yield.', image: '/images/factory-tour.avif' },
-  { id: 3, name: 'Rapid Sampling Cell', hub: 'Noida Atelier', kpi: '7–14 Day Proto TAT', description: 'Dedicated sample tailors converting sketches and tech packs into courier-ready physical protos.', image: '/images/hero-craft.avif' },
-  { id: 4, name: '4-Point Fabric Inspection Lab', hub: 'Central QC Lab', kpi: '100% Roll Audit', description: 'Illuminated inspection frames checking shade continuity, GSM weight, shrinkage, and weave defects.', image: '/images/quality-lab.avif' },
-  { id: 5, name: 'Spreading & Cutting Floor', hub: 'Ludhiana Knit Mill', kpi: '±0.5mm Cut Tolerance', description: 'Tension-free automated spreading tables with straight-knife and band-knife cutting.', image: '/images/ng-factory-floor.jpg' },
-  { id: 6, name: 'Single-Piece Flow Stitching', hub: 'Noida Atelier', kpi: 'Juki · Brother · Pegasus', description: 'Dedicated woven and 4-needle flatlock knit lines staffed by trained, fairly compensated tailors.', image: '/images/ng-ethical-women.jpg' },
-  { id: 7, name: 'Embroidery, Print & Wash House', hub: 'Central QC Lab', kpi: 'ZDHC Dye Compliant', description: 'In-house Schiffli, multi-head embroidery, sublimation calendars, and closed-loop bio-wash drums.', image: '/images/atelier-embroidery.avif' },
-  { id: 8, name: 'Finishing & Quality Assurance', hub: 'Central QC Lab', kpi: 'AQL 2.5 Standard', description: 'Dust-free steam pressing, automatic thread suction, needle detection, and 6-stage final audit.', image: '/images/atelier-washing.avif' },
-  { id: 9, name: 'Retail Packing & Export Dispatch', hub: 'Central QC Lab', kpi: 'FOB · CIF · DDP', description: 'SKU barcode verification, custom cartons, and container loading to Nhava Sheva and New Delhi Air.', image: '/images/atelier-packing.avif' },
+  { id: 1, name: 'Design & Tech Pack Studio', hub: 'Woven Studio', kpi: '24h Review', description: 'Mood boards, Pantone standards, and tech pack calibration before sampling begins.', image: '/images/about-studio.avif' },
+  { id: 2, name: 'Pattern Engineering', hub: 'Knit Mill', kpi: '3,000+ Blocks', description: 'Master cutters grading US, EU, UK, and AU sizing with high marker yield.', image: '/images/factory-tour.avif' },
+  { id: 3, name: 'Rapid Sampling Cell', hub: 'Woven Studio', kpi: '7–14 Day TAT', description: 'Dedicated sample tailors turning tech packs into courier-ready physical protos.', image: '/images/hero-craft.avif' },
+  { id: 4, name: 'Fabric Inspection Lab', hub: 'Quality Lab', kpi: '100% Roll Audit', description: 'Illuminated frames checking shade continuity, GSM weight, and shrinkage.', image: '/images/quality-lab.avif' },
+  { id: 5, name: 'Spreading & Cutting Floor', hub: 'Knit Mill', kpi: '±0.5mm Cut', description: 'Tension-free automated spreading with straight-knife and band-knife cutting.', image: '/images/ng-factory-floor.jpg' },
+  { id: 6, name: 'Single-Piece Flow Stitching', hub: 'Woven Studio', kpi: 'Juki · Pegasus', description: 'Dedicated woven and 4-needle flatlock knit lines staffed by skilled tailors.', image: '/images/ng-ethical-women.jpg' },
+  { id: 7, name: 'Print & Wash House', hub: 'Quality Lab', kpi: 'ZDHC Compliant', description: 'In-house embroidery, sublimation calendars, and closed-loop bio-wash drums.', image: '/images/atelier-embroidery.avif' },
+  { id: 8, name: 'Finishing & Quality Check', hub: 'Quality Lab', kpi: 'AQL 2.5', description: 'Steam pressing, thread suction, needle detection, and final table checks.', image: '/images/atelier-washing.avif' },
+  { id: 9, name: 'Packing & Export Dispatch', hub: 'Quality Lab', kpi: 'FOB · CIF · DDP', description: 'SKU barcode tagging, export cartons, and container loading for sea or air.', image: '/images/atelier-packing.avif' },
 ];
 
 export const CLIENT_LOGOS: readonly ClientLogo[] = [
@@ -690,7 +688,7 @@ export const BUYER_DECKS: readonly BuyerDeckResource[] = [
     subtitle: 'Corporate overview, dual-unit capacities, and export track record',
     format: 'Company Brief · Spec Sheet',
     size: '4.2 MB',
-    highlights: ['30+ Yrs Heritage (Ludhiana 1995 + Noida 2008)', 'Direct Factory Model Without Buying Agents', '65,000+ Pcs/Month Combined Scale'],
+    highlights: ['Direct Factory Model Without Buying Agents', 'Woven Tailoring & Performance Knit Units', '65,000+ Pcs/Month Combined Scale'],
   },
   {
     id: 'deck-capabilities',
@@ -729,7 +727,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   },
   {
     q: 'Do you deal directly without buying agents or intermediaries?',
-    a: 'Yes. We work factory-direct from our Noida and Ludhiana units—removing agent commissions, preventing tech pack leaks, and giving you a single dedicated merchandiser from sample to shipment.',
+    a: 'Yes. We work factory-direct from our in-house production units—removing agent commissions, preventing tech pack leaks, and giving you one dedicated merchandiser from sample to shipment.',
   },
   {
     q: 'Can you manufacture custom sublimated jerseys with woven crests and trims?',

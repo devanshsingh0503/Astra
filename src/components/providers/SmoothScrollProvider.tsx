@@ -1,9 +1,13 @@
 'use client';
 
 import Lenis from 'lenis';
-import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef } from 'react';
 
 export function SmoothScrollProvider() {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
@@ -14,6 +18,7 @@ export function SmoothScrollProvider() {
       wheelMultiplier: 0.95,
       touchMultiplier: 1.4,
     });
+    lenisRef.current = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -28,6 +33,11 @@ export function SmoothScrollProvider() {
       if (!anchor) return;
       const hash = anchor.getAttribute('href');
       if (!hash || hash === '#') return;
+      if (hash === '#top') {
+        e.preventDefault();
+        lenis.scrollTo(0, { duration: 1.05 });
+        return;
+      }
       const dest = document.querySelector<HTMLElement>(hash);
       if (!dest) return;
       e.preventDefault();
@@ -40,8 +50,21 @@ export function SmoothScrollProvider() {
       cancelAnimationFrame(rafId);
       document.removeEventListener('click', onAnchorClick);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!window.location.hash) {
+      if (lenis) {
+        lenis.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+    lenis?.resize();
+  }, [pathname]);
 
   return null;
 }

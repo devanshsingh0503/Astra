@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
 interface BaseProps {
@@ -80,6 +81,24 @@ export function MagneticAction(props: MagneticActionProps) {
 
   if (typeof props.href === 'string') {
     const anchorProps = rest as React.AnchorHTMLAttributes<HTMLAnchorElement>;
+    const isInternalRoute = props.href.startsWith('/') && anchorProps.target !== '_blank';
+
+    if (isInternalRoute) {
+      const { href: _ignoredHref, ...linkRest } = anchorProps;
+      return (
+        <Link
+          ref={outerRef}
+          href={props.href}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          className={`will-change-transform ${className}`}
+          {...linkRest}
+        >
+          {innerContent}
+        </Link>
+      );
+    }
+
     return (
       <a
         ref={outerRef}
